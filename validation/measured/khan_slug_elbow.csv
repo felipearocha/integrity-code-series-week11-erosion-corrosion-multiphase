@@ -1,0 +1,11 @@
+# Khan R., Ya H.H., Pao W., Khan A. (2019) Materials 12, 3898, Table 4. doi:10.3390/ma12233898. CC BY 4.0.
+# Khan R. et al. (2020) Materials 13, 4601, Table 4. doi:10.3390/ma13204601. CC BY 4.0.
+# Carbon steel elbows, ID 50.8 mm, horizontal, air-water-sand slug flow, 50 um sand. Erosion-CORROSION mass loss.
+# The 2019 90 deg row and the 2020 2 wt.% row report the same value: they are counted once.
+source,elbow_deg,vsg_m_s,vsl_m_s,time_h,sand_um,sand_wt_pct,mass_loss_kg_m2_s
+khan2019,30,2.5,0.5,10,50,2,2.31e-07
+khan2019,60,2.5,0.5,10,50,2,3.78e-07
+khan2019,90,2.5,0.5,10,50,2,2.77e-06
+khan2020,90,2.5,0.5,10,50,2,2.77e-06
+khan2020,90,2.5,0.5,10,50,5,3.12e-06
+khan2020,90,2.5,0.5,10,50,10,5.33e-06

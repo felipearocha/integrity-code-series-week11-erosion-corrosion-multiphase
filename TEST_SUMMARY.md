@@ -1,6 +1,6 @@
 # Test Summary - ICS Week 11
 
-**477 tests passing, 0 failures.** (ICS2 Triple QC minimum: 300)
+**483 tests passing, 0 failures.** (ICS2 Triple QC minimum: 300)
 
 | Category | File | Focus |
 |----------|------|-------|
@@ -14,13 +14,16 @@
 | Monte Carlo | test_monte_carlo.py | >=10k dataset, reproducibility, physical range |
 | Surrogate | test_surrogate.py | GBR train/test, R2, finite predictions |
 | Cybersecurity | test_cybersecurity.py | Hash-chain tamper detection, sensor validation, fingerprint |
+| Measured data | test_measured_comparison.py | CSV values pinned to the published tables, comparison script runs |
 | Visualization | test_visualization.py | Asset existence, PNG headers, GIF >=50 frames, dataset >=10k rows |
 | Regression | test_physics_corrections.py | Audit fixes: bend erosion, wall-loss clamp, transition holdup, Eq.22 exponent, fCO2 window, Part 5 RSF |
 
 ## QC Gates
+Gates 1 to 3 are verification. Comparison with measurements: see the README.
+
 - Gate 1 (Physics): 14/14 analytical hand-calcs pass (validation/benchmarks.py)
 - Gate 2 (Visualization): hero + 6 secondary PNGs + 60-frame GIF, ICS2 palette, 300 DPI
-- Gate 3 (Tests): 477/477 pass
+- Gate 3 (Tests): 483/483 pass
 
 Run:
 ```

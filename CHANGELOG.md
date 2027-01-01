@@ -1,6 +1,10 @@
 # Changelog
 
 ## [Unreleased]
+- ADD: comparison with published measurements (`validation/measured/`): 90 deg
+  slug-flow elbows under-predicted 2.4 to 6 times; X65 LPR rates with no run fully
+  inside the NORSOK M-506 inputs; velocity exponent on a copper bend. No model
+  constant or result changes. 483 tests.
 - FIX (data): Kim et al. 2021 Table 2 pipe-specimen FAC rates 0.54 / 0.8 / 0.99
   mm/yr belong to 7 / 10 / 12 m/s; they were plotted at 2 / 4 / 7 m/s. Figure
   renamed to kaeri_fac_rates.png and labelled as context, not a benchmark.
