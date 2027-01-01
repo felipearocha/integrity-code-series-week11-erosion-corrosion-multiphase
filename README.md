@@ -5,14 +5,14 @@
 [![CI](https://github.com/felipearocha/integrity-code-series-week11-erosion-corrosion-multiphase/actions/workflows/ci.yml/badge.svg)](https://github.com/felipearocha/integrity-code-series-week11-erosion-corrosion-multiphase/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
-[![Tests: 477 passing](https://img.shields.io/badge/tests-477%20passing-brightgreen.svg)](tests)
+[![Tests: 477 passing](https://img.shields.io/badge/tests-483%20passing-brightgreen.svg)](tests)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21114866.svg)](https://doi.org/10.5281/zenodo.21114866)
 
 ---
 
 **Service:** sand-laden CO2 (sweet) multiphase production piping, carbon steel, 90 deg elbows
 **Standards:** NORSOK M-506:2017 (Rev.3), DNV-RP-O501 Rev.4.2, NORSOK P-002, ASTM G119, API 571 Sec.3.27, API 579-1 Part 5, ASME B31.3, API 570
-**Reference data:** Kim et al. (KAERI) Nucl Eng Tech 53 (2021) 3003-3011 (single-phase FAC rates plotted for context); El-Gammal et al. Nucl Eng Des 240 (2010) 1589-1598 (wear locations, abstract only); Madani Sani et al. Wear 426-427 (2019) 620-636. No model output is validated against experiment
+**Reference data:** Kim et al. (KAERI) Nucl Eng Tech 53 (2021) 3003-3011 (single-phase FAC rates plotted for context); El-Gammal et al. Nucl Eng Des 240 (2010) 1589-1598 (wear locations, abstract only); Madani Sani et al. Wear 426-427 (2019) 620-636. The coupled model is **not validated**; see [Comparison with measurements](#comparison-with-measurements)
 
 ## Problem Statement
 
@@ -185,7 +185,7 @@ python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\act
 pip install -r requirements.txt
 python run_all.py                 # benchmarks + dataset + all visuals
 python validation/benchmarks.py   # QC Gate 1 (14 hand-calcs)
-python -m pytest tests/ -q        # 477 tests
+python -m pytest tests/ -q        # 483 tests
 ```
 
 ## Repository Structure
@@ -204,9 +204,10 @@ src/
   monte_carlo.py        >=10k MC dataset
   surrogate_gbr.py      GBR surrogate (sklearn, pure-python fallback)
   cybersecurity.py      audit chain + sensor validation + fingerprint
-validation/benchmarks.py   QC Gate 1 analytical hand-calcs
+validation/benchmarks.py   QC Gate 1 analytical hand-calcs (verification)
+validation/measured/       published measurements and compare.py
 viz/                    plot_hero.py, plot_secondary.py, plot_gif.py
-tests/                  477 tests across 12 modules
+tests/                  483 tests across 13 modules
 assets/                 hero, 6 secondary PNGs, GIF, dataset, surrogate metrics
 docs/equations.html     rendered (MathJax) governing-equations reference
 ```
@@ -237,6 +238,94 @@ docs/equations.html     rendered (MathJax) governing-equations reference
   bulging factor Mt; `remaining_strength_factor()` is a depth-only screening proxy.
 - Pressure thickness uses the straight-pipe formula. Bend-specific design
   corrections are not applied.
+
+## Comparison with measurements
+
+The hand-calcs and unit tests are **verification**: they check that the code
+evaluates its equations. This section is the only place where output is set
+against measurements. The model runs as it is; nothing is fitted or tuned, and
+no constant here was derived from these data.
+
+```bash
+python validation/measured/compare.py
+```
+
+![Predicted versus measured for slug-flow elbows and X65 CO2 rates, and the velocity exponent on a copper bend](assets/measured_comparison.png)
+
+Ratios are predicted / measured (dotted lines in the figure: factor of 2).
+
+| Comparison | n | mean | median | range | within x2 |
+|---|---|---|---|---|---|
+| DNV bend erosion, 90 deg steel elbow, slug flow | 3 | 0.31 | 0.36 | 0.16-0.42 | 0% |
+| same prediction against 30 and 60 deg elbows (outside the model) | 2 | 1.55 | 1.55 | 1.18-1.93 | 100% |
+| NORSOK, rotating cylinder, S = 1 Pa, vs peak rate | 5 | 0.33 | 0.38 | 0.22-0.40 | 0% |
+| NORSOK, rotating cylinder, S = 150 Pa, vs peak rate | 5 | 0.69 | 0.79 | 0.45-0.83 | 80% |
+| NORSOK, rotating cylinder, S = 1 Pa, vs final rate | 4 | 1.74 | 1.71 | 1.24-2.29 | 75% |
+| NORSOK, static cell, S = 1 Pa, vs peak rate | 7 | 0.92 | 0.59 | 0.35-2.51 | 43% |
+| NORSOK, static cell, S = 1 Pa, vs final rate | 7 | 7.68 | 3.43 | 1.46-32.1 | 29% |
+| NORSOK, pH 6.8 (above the model range), S = 1 Pa, vs peak rate | 21 | 0.41 | 0.24 | 0.21-1.74 | 19% |
+| NORSOK, pH 6.8, S = 1 Pa, vs final rate | 12 | 2.99 | 1.55 | 0.75-8.72 | 67% |
+
+**Erosion at elbows** (Khan et al. 2019, *Materials* 12:3898; 2020, *Materials*
+13:4601; CC BY 4.0). Carbon steel, 50.8 mm, air-water slug flow, mixture velocity
+3 m/s, 50 um sand at 2, 5 and 10 wt.%. The 90 deg rate is **under-predicted by
+2.4 to 6 times**. Differences that matter:
+
+- the measurement is erosion plus corrosion (aerated tap water), the prediction
+  is erosion alone, and NORSOK M-506 does not cover that water;
+- the model has no slug flow: particle velocity is taken as the mixture velocity;
+- R/D = 1.5 is read from "long radius", the sand loading is taken as a fraction of
+  the water flow, and the paper does not give the area behind its kg/m2/s;
+- from 2 to 10 wt.% the measured rate grows 1.9 times, the model 5 times.
+
+The missing particle-size factor G of Eq. 8.21 is a reduction (at most 1), so
+adding it could not close this gap. These data neither confirm nor size it.
+
+**CO2 corrosion of X65** (Alzahrani and Sayghe 2026,
+[doi:10.5281/zenodo.21617130](https://doi.org/10.5281/zenodo.21617130), CC BY 4.0).
+LPR rates **digitised** by those authors from a thesis that was not checked here;
+33 of 36 runs (they flag 3 as unfaithful to the thesis, and note that the static
+60 C curves at pH 6.3 are unconfirmed). 40-80 C, pCO2 1 bar as listed, 1-10 wt.%
+NaCl (not a model input). **No run has every model input inside range**: pH 6.8
+exceeds 6.5 (held at 6.5), static cells have no wall shear (the model floor is
+1 Pa), and the rotating-cylinder diameter is not in the data, so no shear was
+computed and the 1 and 150 Pa limits are shown instead. Peak rate is the early,
+weakly filmed value; final is after about 20 h of scale growth. The same
+prediction is set against both, and the ratio moves from below 1 to above 1, so
+neither reading supports the model.
+
+**Velocity exponent only** (Wang et al. 2024, *Sci. Rep.* 14:6880, CC BY 4.0).
+Water and quartz sand, **copper** bend: at equal duration, loss grows as
+v^2.62 to v^2.64 (three sets of 2 to 3 speeds, 1 wt.% 0.85 mm), against n = 2.6
+in the model. It says nothing about K, geometry or steel. Sample 11 of that table
+is inconsistent with its neighbours and is not used.
+
+**Dry specimens** (Brown et al. 2025, *Tribology International* 211:110903).
+Gas-blast and similar tests, room-temperature steels, `E = K v^n F(alpha)` per kg
+of particles. This tests the specimen law, not the bend model.
+
+| Erodent | rows | predicted/measured mean, median, within x2 | velocity exponent, median (range) | angle curve |
+|---|---|---|---|---|
+| silica sand | 102 | 0.75, 0.49, 40% | 1.89 (0.86-2.29), 11 sweeps | 1 sweep only: measured peak 60 deg, model 36 deg |
+| SiC, Al2O3 and others (harder, outside the model basis) | 96 | 0.61, 0.27, 18% | 2.55 (2.04-2.58), 7 sweeps | 10 sweeps: mean difference 0.09 of peak, median peak 25 deg |
+
+The silica-sand exponents sit below the model's 2.6 (carbon and stainless steels
+pooled); the constant is left as the standard gives it. The rows are not
+redistributed (the repository states no licence): download
+`Metals_full_database_names_v1.1_no_MDS.csv` from
+[github.com/stebrown/MLforSPE](https://github.com/stebrown/MLforSPE) and run
+`compare.py --brown <file>` (needs pandas).
+
+**Not validated**
+
+- the coupled erosion-corrosion rate and the G119 synergy split;
+- the elbow wall-loss field, its shear profile and any location on the bend;
+- bend erosion in gas-dominated, annular or dispersed-bubble flow, at other R/D,
+  diameters or particle sizes, and the absolute value for dry steel elbows;
+- the particle-size factor G (not implemented);
+- NORSOK M-506 with known wall shear in flowing multiphase service, its pCO2,
+  temperature range below 40 C and above 80 C, and oil/water mixtures;
+- Beggs-Brill holdup, the mass-transfer coefficient, API 579 RSF and remaining life.
 
 ## Source Confidence Tiers
 

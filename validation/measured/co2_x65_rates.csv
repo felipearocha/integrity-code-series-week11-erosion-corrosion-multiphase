@@ -1,0 +1,39 @@
+# Alzahrani F.M.A., Sayghe A. (2026) doi:10.5281/zenodo.21617130, dataset CC BY 4.0,
+# sheets Conditions_Runs and GroundTruth_Labels. X65, CO2 / NaCl, LPR rates (B = 26 mV).
+# final_mm_yr is the authors' label: where the last two readings differ it is their mean.
+# DIGITISED by the dataset authors from figures of F. Alzahrani, PhD thesis, University of Leeds (2025);
+# the thesis was not checked. 33 of 36 runs: the 3 flagged DIGFIX by the authors are left out.
+run_id,flow,temp_C,nacl_wt_pct,pH,pco2_bar,rpm,peak_mm_yr,final_mm_yr,end_h,qa_flags
+S-A-1.0-40,Static,40,1,6.8,1,0,0.5,0.1,20,PH-ADOPTED
+S-A-1.0-60,Static,60,1,6.8,1,0,1.9,0.4,20,PH-ADOPTED
+S-A-1.0-80,Static,80,1,6.8,1,0,2.5,0,20,PH-ADOPTED
+S-A-3.5-40,Static,40,3.5,6.8,1,0,0.5,0.15,20,PH-ADOPTED
+S-A-3.5-60,Static,60,3.5,6.8,1,0,2,0.5,20,PH-ADOPTED
+S-A-3.5-80,Static,80,3.5,6.8,1,0,2.3,0,20,PH-ADOPTED
+S-A-10.0-40,Static,40,10,6.8,1,0,1.5,0,20,PH-ADOPTED
+S-A-10.0-60,Static,60,10,6.8,1,0,2.3,0,20,PH-ADOPTED
+S-A-10.0-80,Static,80,10,6.8,1,0,2.6,0.1,20,PH-ADOPTED
+S-N-1.0-40,Static,40,1,6.3,1,0,0.5,0.135,20,
+S-N-1.0-60,Static,60,1,6.3,1,0,1.9,0.4,20,DIGCHK
+S-N-3.5-40,Static,40,3.5,6.3,1,0,0.95,0.365,20,
+S-N-3.5-60,Static,60,3.5,6.3,1,0,2,0.5,20,DIGCHK
+S-N-10.0-40,Static,40,10,6.3,1,0,1.5,0.325,20,
+S-N-10.0-60,Static,60,10,6.3,1,0,2.3,0.025,20,DIGCHK
+S-B-10-40,Static,40,10,6.8,1,0,1.7,0.61,20,PH-ADOPTED;INDIV-NOTE
+S-B-10-60,Static,60,10,6.8,1,0,2,0.3,20,PH-ADOPTED;INDIV-NOTE
+S-B-10-80,Static,80,10,6.8,1,0,2.6,0,20,PH-ADOPTED;INDIV-NOTE
+S-C-3.5-60-pH6.3,Static,60,3.5,6.3,1,0,1.35,0.55,20,
+D-1000-rep1,RCE,60,3.5,6.8,1,1000,2.5,0.625,20,TRIPLICATE;MULTIRUN
+D-1000-rep2,RCE,60,3.5,6.8,1,1000,2.6,0.525,20,TRIPLICATE;MULTIRUN
+D-1000-rep3,RCE,60,3.5,6.8,1,1000,2.5,0.725,20,TRIPLICATE;MULTIRUN
+D-500-a,RCE,60,3.5,6.8,1,500,2.1,0.325,18,MULTIRUN
+D-1000-b,RCE,60,3.5,6.8,1,1000,2.35,0,18,MULTIRUN
+D-2000-a,RCE,60,3.5,6.8,1,2000,2.2,0,18,
+D-500-b,RCE,60,3.5,6.8,1,500,2.3,0,18,MULTIRUN
+D-500-pH65-a,RCE,60,3.5,6.5,1,500,2.5,0,18,MULTIRUN
+D-500-pH63-a,RCE,60,3.5,6.3,1,500,2.1,0.65,18,MULTIRUN
+D-500-c,RCE,60,3.5,6.8,1,500,2.3,0,19,MULTIRUN;STAGED
+D-500-pH63-b,RCE,60,3.5,6.3,1,500,2.1,0.35,19,MULTIRUN;STAGED
+D-500-d,RCE,60,3.5,6.8,1,500,2.5,0.1,19,MULTIRUN
+D-500-pH65-b,RCE,60,3.5,6.5,1,500,1.9,0.3,19,MULTIRUN
+D-500-pH63-c,RCE,60,3.5,6.3,1,500,2,0.5,19,MULTIRUN
