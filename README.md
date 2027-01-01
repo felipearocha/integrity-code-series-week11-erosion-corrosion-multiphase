@@ -12,7 +12,7 @@
 
 **Service:** sand-laden CO2 (sweet) multiphase production piping, carbon steel, 90 deg elbows
 **Standards:** NORSOK M-506:2017 (Rev.3), DNV-RP-O501 Rev.4.2, NORSOK P-002, ASTM G119, API 571 Sec.3.27, API 579-1 Part 5, ASME B31.3, API 570
-**Reference data:** Kim et al. (KAERI) Nucl Eng Tech 53 (2021) 3003-3011 (single-phase FAC rates plotted for context); El-Gammal et al. Nucl Eng Des 240 (2010) 1589-1598 (wear locations, abstract only). No model output is validated against experiment; Madani Sani et al. Wear 426-427 (2019) 620-636
+**Reference data:** Kim et al. (KAERI) Nucl Eng Tech 53 (2021) 3003-3011 (single-phase FAC rates plotted for context); El-Gammal et al. Nucl Eng Des 240 (2010) 1589-1598 (wear locations, abstract only); Madani Sani et al. Wear 426-427 (2019) 620-636. No model output is validated against experiment
 
 ## Problem Statement
 
@@ -39,7 +39,7 @@ operating parameters govern it?
 The elbow wall-loss field uses a PRESCRIBED angular shear profile (an extrados
 feature ~37 deg plus a stronger intrados inlet peak, which carries the global
 maximum). It is an assumed shape, not a resolved CFD field and **not validated**.
-It borrows two wear features from El-Gammal et al. 2010 (abstract; plaster
+It borrows two wear features from El-Gammal et al. 2010 (abstract; hydrocal
 elbows, single-phase water, Re 40,000): high wear at the intrados inlet, and on
 the extrados from 37 deg to the exit. It does not reproduce them in detail: the
 extrados curve peaks near 38 deg and falls toward the exit, and the

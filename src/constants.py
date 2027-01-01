@@ -141,10 +141,10 @@ ELBOW_INTRADOS_FACTOR = 1.37     # multiplier on the assumed intrados bump
 # El-Gammal et al. 2010 (abstract; full text not checked) reports increased
 # extrados WEAR starting 37 deg from the inlet and lasting to the exit, and a
 # maximum intrados wear about 37% above the extrados one, on hydrocal elbows in
-# single-phase water at Re 40,000. It gives no shear profile and no 37 deg peak.
+# single-phase water at Re 40,000. The abstract gives no shear profile and no 37 deg peak.
 # Centring a bump at 37 deg and using 1.37 as its multiplier are modelling
 # assumptions; the resulting intrados/extrados max shear ratio is 1.10, not
-# 1.37.  [ASSUMED profile shape]  T3
+# 1.37.  [SOURCE: assumed profile shape]  T3
 
 ENH_STRAIGHT = 1.00
 ENH_AFTER_ELBOW = 1.4
