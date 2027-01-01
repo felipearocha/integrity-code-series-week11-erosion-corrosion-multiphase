@@ -77,7 +77,7 @@ def synergy_decomposition():
     # severity ladder (4 in elbow): corrosion-dominated -> erosion-dominated
     scenarios = [("normal\n6 m/s, 10 ppmw", 6.0, 10.0),
                  ("high sand\n15 m/s, 50 ppmw", 15.0, 50.0),
-                 ("loss of sand control\n20 m/s, 200 ppmw (assumed)", 20.0, 200.0)]
+                 ("loss of sand control\n20 m/s, 200 ppmw (assumed)\nS above 150 Pa, held at 150", 20.0, 200.0)]
     D = 0.1016; area = math.pi*D**2/4
     labels, e0s, c0s, dcw, dwc = [], [], [], [], []
     for name, u_m, sand in scenarios:

@@ -1,9 +1,9 @@
 {
-  "r2": 0.989,
+  "r2": 0.98829,
   "backend": "sklearn",
   "target": "log10(total_mm_yr)",
-  "mae_log10": 0.04068,
-  "rmse_log10": 0.05567,
-  "mae_mm_yr": 1.1255,
-  "rmse_mm_yr": 1.8218
+  "mae_log10": 0.04017,
+  "rmse_log10": 0.05499,
+  "mae_mm_yr": 0.9328,
+  "rmse_mm_yr": 1.4567
 }
