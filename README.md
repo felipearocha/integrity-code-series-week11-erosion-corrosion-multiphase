@@ -5,7 +5,7 @@
 [![CI](https://github.com/felipearocha/integrity-code-series-week11-erosion-corrosion-multiphase/actions/workflows/ci.yml/badge.svg)](https://github.com/felipearocha/integrity-code-series-week11-erosion-corrosion-multiphase/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
-[![Tests: 471 passing](https://img.shields.io/badge/tests-471%20passing-brightgreen.svg)](tests)
+[![Tests: 475 passing](https://img.shields.io/badge/tests-475%20passing-brightgreen.svg)](tests)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21114866.svg)](https://doi.org/10.5281/zenodo.21114866)
 
 ---
@@ -40,12 +40,14 @@ The elbow wall-loss field uses a PRESCRIBED angular shear profile whose peak
 locations are fitted to the pattern reported by El-Gammal et al. 2010 / Kim et
 al. 2021 (an extrados feature ~37 deg plus a stronger intrados inlet peak, which
 carries the global maximum) - this is an input shape fitted to the experiment,
-not a resolved CFD field. Metal loss is clamped to the pipe wall (12.7 mm) and
+not a resolved CFD field. Metal loss is clamped to the pipe wall (10.97 mm, NPS 6 Sch 80) and
 the visuals report time-to-perforation.
 
 Under the sampled operating envelope the wall loss is **CO2-corrosion-dominated**:
-sand erosion contributes ~2% of the median total and the erosion-corrosion
-synergy ~15%. The Monte Carlo surrogate accordingly ranks pH, temperature and
+the median total rate is 9.8 mm/yr (p95 44.9), sand erosion contributes ~3% of
+the median and the erosion-corrosion synergy ~5%. These rates carry a large
+caveat: wall shear is outside the NORSOK M-506 input range in 45% of the samples
+(5406 of 12,000) and is held at the limit there. The Monte Carlo surrogate accordingly ranks pH, temperature and
 CO2 as the dominant drivers with wall shear secondary; the erosion/sand drivers
 are near zero. "Erosion-corrosion" is the standard damage-mechanism name
 (API 571 3.27 / ASTM G119), not a 50/50 numerical split.
@@ -84,7 +86,7 @@ standard or paper. A full styled reference is in
 [`docs/equations.html`](docs/equations.html) —
 [**view it rendered**](https://htmlpreview.github.io/?https://github.com/felipearocha/integrity-code-series-week11-erosion-corrosion-multiphase/blob/main/docs/equations.html).
 
-### Sand erosion — DNV-RP-O501 Rev.4.2 (designated by NORSOK P-002 Clause 8.6.4)
+### Sand erosion — DNV-RP-O501 Rev.4.2 (referenced by NORSOK P-002 Clause 8.6.4)
 
 Characteristic bend impact angle (Eq. 8.15) and bend erosion rate (Eq. 8.21):
 
@@ -112,7 +114,7 @@ f_{\mathrm{CO_2}} = a\,p_{\mathrm{CO_2}}, \qquad a = 10^{\,P(0.0031 - 1.4/T)}
 
 Symbols: $CR_t$ corrosion rate [mm/yr]; $K_t$ temperature constant; $f_{\mathrm{CO_2}}$ CO₂ fugacity [bar]; $S$ wall shear stress [Pa]; $p_{\mathrm{CO_2}}$ CO₂ partial pressure [bar]; $P$ total pressure [bar], capped at 250; $T$ temperature [K].
 
-9-node $K_t$ table (5–150 °C). The 15 °C node uses fugacity exponent 0.36, and the 5 °C node uses 0.36 with no shear term. Wall shear $S$ comes from Eqs. 21–22, the pH factor from Table 2, and $f_{\mathrm{CO_2}}$ is clamped to the $[0.1,\,10]$ bar window.
+9-node $K_t$ table (5–150 °C). The 15 °C node uses fugacity exponent 0.36, and the 5 °C node uses 0.36 with no shear term. Wall shear $S$ comes from Eqs. 21–22, the pH factor from Table 2, $f_{\mathrm{CO_2}}$ is clamped to the $[0.1,\,10]$ bar window and $S$ to $[1,\,150]$ Pa (Clause 7.1, Table 3). The liquid viscosity of the oil/water mixture follows Eqs. 23-26 (Clause 8.4).
 
 ### Multiphase flow — Beggs-Brill (1973)
 
@@ -129,7 +131,7 @@ Symbols: $q_L$, $q_g$ liquid and gas volumetric flow [m³/s]; $\lambda_L$ no-sli
 ### Wall shear and mass transfer (NORSOK Eqs. 21–22 · Berger-Hau)
 
 ```math
-\tau_w = \tfrac{1}{2}\rho_m f\,u_m^2, \qquad f = 0.001375\left[1 + \left(\frac{2\times10^4\,\varepsilon}{D} + \frac{10^6\,\mu_m}{\rho_m u_m D}\right)^{1/3}\right]
+\tau_w = \tfrac{1}{2}\rho_m f\,u_m^2, \qquad f = 0.001375\left[1 + \left(\frac{2\times10^4\,\varepsilon}{D} + \frac{10^6\,\mu_m}{\rho_m u_m D}\right)^{0.33}\right]
 ```
 
 ```math
@@ -152,7 +154,7 @@ Symbols, all in mm/yr: $T$ total wastage; $W_0$ pure erosion; $C_0$ pure corrosi
 \mathrm{loss}(\theta,\varphi,t) = \min\left(\dot{L}(\theta,\varphi)\,t,\; t_\mathrm{wall}\right)
 ```
 
-Symbols: $\theta$ position around the bend; $\varphi$ circumferential position; $\dot{L}$ local $T$ rate [mm/yr]; $t_\mathrm{wall}=12.7$ mm. Local corrosion scales as the local-to-mean shear ratio raised to the NORSOK shear exponent above, and local erosion as the velocity ratio to the power $n$.
+Symbols: $\theta$ position around the bend; $\varphi$ circumferential position; $\dot{L}$ local $T$ rate [mm/yr]; $t_\mathrm{wall}=10.97$ mm. Local corrosion scales as the local-to-mean shear ratio raised to the NORSOK shear exponent above, and local erosion as the velocity ratio to the power $n$.
 
 ### Fitness-for-service — API 579-1 Part 5 (RSF with Folias factor)
 
@@ -177,7 +179,7 @@ python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\act
 pip install -r requirements.txt
 python run_all.py                 # benchmarks + dataset + all visuals
 python validation/benchmarks.py   # QC Gate 1 (14 hand-calcs)
-python -m pytest tests/ -q        # 471 tests
+python -m pytest tests/ -q        # 475 tests
 ```
 
 ## Repository Structure
@@ -198,13 +200,25 @@ src/
   cybersecurity.py      audit chain + sensor validation + fingerprint
 validation/benchmarks.py   QC Gate 1 analytical hand-calcs
 viz/                    plot_hero.py, plot_secondary.py, plot_gif.py
-tests/                  471 tests across 12 modules
+tests/                  475 tests across 12 modules
 assets/                 hero, 6 secondary PNGs, GIF, dataset, surrogate metrics
 docs/equations.html     rendered (MathJax) governing-equations reference
 ```
 
 ## Model-fidelity notes (honest scope)
 
+- Wall shear above 150 Pa (5322 of the 12,000 Monte Carlo samples, up to 1169 Pa)
+  or below 1 Pa (84) is held at the limit and flagged `shear_clamped`. NORSOK
+  M-506 Clause 8.4 warns that high shear can cause attack well above the model's
+  estimate, so the rate in those samples can be an underestimate.
+- The bare-steel proxy, NORSOK at max(3S, 50) Pa, saturates at 150 Pa whenever S
+  exceeds 50 Pa (8369 samples). Erosion-enhanced corrosion shrinks there and
+  vanishes at S of 150 Pa or more, a consequence of the proxy, not a measured effect.
+- Gas density is fixed at 50 kg/m³ over the whole 10 to 150 bar range; the
+  Clause 8.4 expression (Z = 0.9, specific gravity 0.8, 60 °C) gives about 9 to
+  139 kg/m³.
+- `remaining_life_years` uses the mean total rate, not the higher local peak of
+  the elbow field.
 - The G119 synergy split (scale-removal threshold, bare-steel proxy, d_wc
   coefficient) uses **heuristic (T3)** constants; ASTM G119 supplies the additive
   framework, not the predictive coefficients.

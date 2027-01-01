@@ -1,9 +1,9 @@
 """
 erosion_dnv.py - DNV-RP-O501 Rev.4.2 (2007) ductile particle-erosion model.
-Designated by NORSOK P-002 Clause 8.6.4 as the empirical particle-erosion model.
+Referenced by NORSOK P-002:2023 Clause 8.6.4 (note) for particle erosion.
 
 [SOURCE: DNV-RP-O501 Rev.4.2 (2007) Sec.7-8]  T1
-[SOURCE: NORSOK P-002 Clause 8.6.4 designating DNV-RP-O501]  T1
+[SOURCE: NORSOK P-002:2023 Clause 8.6.4 note referring to DNV-RP-O501]  T1
 """
 from __future__ import annotations
 

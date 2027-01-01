@@ -2,7 +2,7 @@
 plot_gif.py - Animated wall-loss evolution on the 90 deg elbow over service life,
 contrasting two scenarios (clean vs sand-laden).
 
-Metal loss is clamped to the pipe wall (12.7 mm): once a scenario reaches the
+Metal loss is clamped to the reference wall (10.97 mm): once a scenario reaches the
 wall the pipe has PERFORATED and the curve plateaus with a perforation marker.
 The title reports the erosion/corrosion split so the reader sees the field is
 CO2-corrosion-dominated with an erosion/synergy contribution.
@@ -87,7 +87,7 @@ def build(n_frames=60, t_wall_mm=None):
     peak_sandy = np.minimum(ls.max() * years, t_wall_mm)
     ax2.set_xlim(0, years[-1]); ax2.set_ylim(0, t_wall_mm * 1.15)
     ax2.axhline(t_wall_mm, color=P["charcoal"], lw=1, ls="--")
-    ax2.text(0.2, t_wall_mm * 1.035, f"nominal wall {t_wall_mm:.1f} mm (perforation)",
+    ax2.text(0.2, t_wall_mm * 1.035, f"reference wall {t_wall_mm:.2f} mm (NPS 6 Sch 80)",
              fontsize=8, color=P["charcoal"])
     line_c, = ax2.plot([], [], color=P["teal"], lw=2, label="clean")
     line_s, = ax2.plot([], [], color=P["dark_red"], lw=2, label="sand-laden")
@@ -128,7 +128,7 @@ def build(n_frames=60, t_wall_mm=None):
     pc = f"{perf_clean:.1f} yr" if math.isfinite(perf_clean) else ">6 yr"
     ps = f"{perf_sandy:.1f} yr" if math.isfinite(perf_sandy) else ">6 yr"
     print(f"wrote {out}  (clean perforation {pc}, sand-laden perforation {ps}; "
-          f"loss clamped at {t_wall_mm} mm wall)")
+          f"loss clamped at the {t_wall_mm} mm wall)")
     return out
 
 

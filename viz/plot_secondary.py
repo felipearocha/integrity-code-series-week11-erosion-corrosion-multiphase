@@ -56,7 +56,7 @@ def flow_regime_map():
     D = 0.1524; area = math.pi * D**2 / 4; u_m = 8.0
     op = ecm.Operating(q_l_m3s=0.25*u_m*area, q_g_m3s=0.75*u_m*area, diameter_m=D,
                        temp_c=60, p_total_bar=60, p_co2_bar=1.0, ph=5.5)
-    fs = mpf.resolve_flow(op.q_l_m3s, op.q_g_m3s, D, watercut=0.6)
+    fs = mpf.resolve_flow(op.q_l_m3s, op.q_g_m3s, D, watercut=0.6, temp_c=op.temp_c)
     ax.plot(fs.lambda_l, fs.froude, "o", color=P["dark_red"], ms=13, mec="white",
             mew=1.5, zorder=5, label=f"operating point (u_m={u_m:.0f} m/s, {fs.regime})")
     ax.set_xlabel("No-slip liquid holdup C_L [-]", fontsize=10)
@@ -77,7 +77,7 @@ def synergy_decomposition():
     # severity ladder (4 in elbow): corrosion-dominated -> erosion-dominated
     scenarios = [("normal\n6 m/s, 10 ppmw", 6.0, 10.0),
                  ("high sand\n15 m/s, 50 ppmw", 15.0, 50.0),
-                 ("loss of sand control\n20 m/s, 200 ppmw (P-002)", 20.0, 200.0)]
+                 ("loss of sand control\n20 m/s, 200 ppmw (assumed)\nS above 150 Pa, held at 150", 20.0, 200.0)]
     D = 0.1016; area = math.pi*D**2/4
     labels, e0s, c0s, dcw, dwc = [], [], [], [], []
     for name, u_m, sand in scenarios:
@@ -159,7 +159,7 @@ def mc_distribution():
     for q, lab, col in [(st["p50"], "p50", P["navy"]),
                         (st["p95"], "p95", P["dark_red"])]:
         ax.axvline(q, color=col, lw=1.5, ls="--", label=f"{lab}={q:.1f} mm/yr")
-    ax.axvline(0.3, color=P["teal"], lw=1.5, label="0.3 mm/yr allowable (P-002 basis)")
+    ax.axvline(0.3, color=P["teal"], lw=1.5, label="0.3 mm/yr reference line (assumed)")
     ax.set_xlabel("Total erosion-corrosion wall-loss rate [mm/yr]", fontsize=10)
     ax.set_ylabel("Count", fontsize=10)
     ax.set_title("Monte Carlo wall-loss distribution (12,000 runs)",

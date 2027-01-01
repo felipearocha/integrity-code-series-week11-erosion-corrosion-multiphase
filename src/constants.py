@@ -25,14 +25,15 @@ T_ABS = 273.15         # 0 C in K
 RHO_STEEL = 7800.0     # steel density [kg/m^3]
 # [SOURCE: DNV-RP-O501 Rev.4.2 (2007) Table 7-2, rho_t for steel grades]  T1
 
-WALL_THICKNESS_MM = 12.7   # nominal wall of the target elbow [mm] (Sch-80 ~6" NPS)
+WALL_THICKNESS_MM = 10.97  # reference elbow wall [mm]: NPS 6 Sch 80
+# One assumed wall serves every scenario, including the other sampled diameters.
 # Metal loss is physically bounded by this: a wall-loss field can never exceed it
-# (the pipe perforates first). [SOURCE: ASME B36.10M nominal wall - practitioner]  T3
+# (the pipe perforates first). [SOURCE: ASME B36.10M, NPS 6 Sch 80 nominal wall - practitioner]  T3
 
 # ----------------------------------------------------------------------------
 # 1) DNV-RP-O501 Rev.4.2 (2007) ductile erosion model -- PRIMARY EROSION ENGINE
-#    Designated by NORSOK P-002 Clause 8.6.4 (library copy) as the empirical
-#    particle-erosion model for standard pipework components.
+#    NORSOK P-002:2023 Clause 8.6.4 (note) refers to it for particle erosion
+#    in standard pipework components.
 # ----------------------------------------------------------------------------
 DNV_K_STEEL = 2.0e-9   # material constant K [(m/s)^-n]
 DNV_N_STEEL = 2.6      # velocity exponent n [-]
@@ -97,6 +98,7 @@ NORSOK_FPH = {
 
 NORSOK_T_MIN, NORSOK_T_MAX = 5.0, 150.0
 NORSOK_PH_MIN, NORSOK_PH_MAX = 3.5, 6.5
+NORSOK_S_MIN, NORSOK_S_MAX = 1.0, 150.0     # wall shear stress [Pa], Table 3
 NORSOK_FCO2_MIN, NORSOK_FCO2_MAX = 0.1, 10.0
 NORSOK_P_MIN, NORSOK_P_MAX = 1.0, 1000.0
 NORSOK_VL_MAX = 20.0
@@ -107,6 +109,7 @@ NORSOK_PCO2_PH2S_RATIO_MIN = 20.0
 # [SOURCE: NORSOK M-506:2017 Tables 3-6 + Rev.3 notes]  T1
 
 NORSOK_FRICTION_C = 0.001375
+NORSOK_FRICTION_EXP = 0.33
 # [SOURCE: NORSOK M-506:2017 Clause 8.4, Eq.22]  T1
 
 # ----------------------------------------------------------------------------
@@ -119,7 +122,7 @@ P002_LOSS_SAND_KG = 1000.0
 P002_LOSS_SAND_HOURS = 4.0
 P002_VEL_LIMIT_CS = 10.0
 P002_VEL_LIMIT_CRA = 25.0
-# [SOURCE: NORSOK P-002 Clauses 8.5.2, 8.6.4 - library controlled copy]  T1
+# [SOURCE: NORSOK P-002:2023 Clauses 8.6.2-8.6.4 - library controlled copy]  T1
 
 # ----------------------------------------------------------------------------
 # 4) Elbow hydrodynamics / mass transfer
@@ -168,12 +171,17 @@ B31_3_Y = 0.4
 # ----------------------------------------------------------------------------
 RHO_WATER = 1024.0
 RHO_OIL = 850.0
-MU_WATER = 0.0005
 MU_OIL = 0.0011
 MU_GAS = 3.0e-5
-D_AB_FE = 7.0e-10
 PIPE_ROUGHNESS = 50e-6
 # [SOURCE: NORSOK M-506:2017 Table 5 default values]  T1
+# Water viscosity is calculated from temperature (Clause 8.4, Eqs.25-26).
+NORSOK_INVERSION_WATERCUT = 0.5
+NORSOK_MU_REL_MAX = 7.06
+# [SOURCE: NORSOK M-506:2017 Table 5 default values]  T1
+
+D_AB_FE = 7.0e-10      # Fe2+ diffusivity in water [m^2/s], assumed
+# [SOURCE: assumed order-of-magnitude value; not part of NORSOK M-506]  T3
 
 PALETTE = {
     "navy": "#1b3a5c",

@@ -8,7 +8,7 @@ These encode the CORRECT physics that the audit found wrong or unbounded:
     loss cannot exceed the wall).
   - Beggs-Brill transition holdup must use the A-weighted interpolation, not a
     flat 0.5 blend.
-  - NORSOK Eq.22 friction uses the cube root (1/3), not 0.33.
+  - NORSOK Eq.22 friction uses the exponent as printed in the 2017 edition (0.33).
   - corrosion_rate must not silently extrapolate fCO2 outside NORSOK's window.
   - A proper API 579 Part-5 Level-1 RSF uses the Folias bulging factor Mt.
 
@@ -75,13 +75,13 @@ def test_beggs_brill_transition_holdup_is_A_weighted():
     assert abs(got - expected) < 1e-6, f"transition holdup not A-weighted: {got:.4f} vs {expected:.4f}"
 
 
-def test_norsok_friction_uses_cube_root():
-    # Eq.22 bracket is raised to 1/3, not 0.33.
+def test_norsok_friction_uses_printed_exponent():
+    # M-506:2017 Clause 8.4, Eq.22 prints the exponent as 0.33.
     s = hyd.norsok_wall_shear(1000.0, 3.0, 0.1, 1.0e-3)
     term = 20000.0 * C.PIPE_ROUGHNESS / 0.1 + 1.0e6 * 1.0e-3 / (1000.0 * 3.0 * 0.1)
-    f = C.NORSOK_FRICTION_C * (1.0 + term ** (1.0 / 3.0))
+    f = C.NORSOK_FRICTION_C * (1.0 + term ** 0.33)
     expected = 0.5 * 1000.0 * f * 3.0 ** 2
-    assert abs(s - expected) / expected < 1e-6, f"friction not cube-root: {s:.4f} vs {expected:.4f}"
+    assert abs(s - expected) / expected < 1e-6, f"friction exponent differs from Eq.22: {s:.4f} vs {expected:.4f}"
 
 
 def test_corrosion_rate_guards_fco2_envelope():
@@ -106,3 +106,27 @@ def test_api579_rsf_uses_folias_bulging_factor():
                              lta_length_mm=400.0, radius_mm=150.0)
     assert 0.0 <= rsf_long < rsf_short <= 1.0, (
         f"Part-5 RSF must fall with flaw length via Mt: short={rsf_short:.3f} long={rsf_long:.3f}")
+
+
+def test_corrosion_rate_holds_wall_shear_inside_table_3_range():
+    # M-506:2017 Table 3: wall shear stress 1 to 150 Pa. Eq.1 at 60 C, fCO2 from
+    # Eq.7, pH 4.0 (Table 2: 1.836 - 0.1818*4), shear held at 150 Pa.
+    f = 10 ** (60.0 * (0.0031 - 1.4 / 333.15))
+    expected = (10.695 * f ** 0.62 * (150.0 / 19.0) ** (0.146 + 0.0324 * math.log10(f))
+                * (1.836 - 0.1818 * 4.0))
+    assert cor.corrosion_rate(60.0, 1.0, 60.0, 900.0, 4.0) == pytest.approx(expected)
+    assert cor.corrosion_rate(60.0, 1.0, 60.0, 0.2, 4.0) == pytest.approx(
+        cor.corrosion_rate(60.0, 1.0, 60.0, 1.0, 4.0))
+
+
+def test_wall_loss_field_does_not_extrapolate_local_shear():
+    # Mean shear at the 150 Pa limit: local peaks above it must not raise the rate.
+    _, _, loss = ef.wall_loss_field(150.0, 0.0, 1.0, 1.0, 1.0, f_co2=1.0)
+    assert max(max(row) for row in loss) == pytest.approx(1.0)
+
+
+def test_reference_wall_is_nps6_sch80():
+    # ASME B36.10M: NPS 6 Sch 80 wall = 10.97 mm (the reference elbow is 6 in).
+    from src import ec_model as ecm
+    assert C.WALL_THICKNESS_MM == 10.97
+    assert ecm.Operating(0.01, 0.1, 0.1524, 60, 60, 1.0, 5.5).t_nominal_mm == 10.97

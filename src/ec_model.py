@@ -35,7 +35,7 @@ class Operating:
     r_over_d: float = 1.5
     rho_g: float = 50.0
     component: str = "elbow"
-    t_nominal_mm: float = 12.7
+    t_nominal_mm: float = C.WALL_THICKNESS_MM
     p_h2s_bar: float = 0.0
 
 
@@ -56,6 +56,7 @@ class ECResult:
     f_co2: float
     applicable: bool
     note: str
+    shear_clamped: bool   # wall shear outside the M-506 range, held at the limit
 
 
 def evaluate(op: Operating) -> ECResult:
@@ -63,7 +64,8 @@ def evaluate(op: Operating) -> ECResult:
     applicable, note = cor.is_applicable(op.p_co2_bar, op.p_h2s_bar)
 
     fs = mpf.resolve_flow(op.q_l_m3s, op.q_g_m3s, op.diameter_m,
-                          watercut=op.watercut, rho_g=op.rho_g)
+                          watercut=op.watercut, rho_g=op.rho_g,
+                          temp_c=op.temp_c)
 
     shear = hyd.norsok_wall_shear(fs.rho_m, fs.u_m, op.diameter_m, fs.mu_m)
     sc = hyd.schmidt_number(fs.mu_m, fs.rho_m)
@@ -101,6 +103,7 @@ def evaluate(op: Operating) -> ECResult:
         corrosion_augmentation=sr.corrosion_augmentation,
         f_co2=cor.clamped_fugacity(op.p_co2_bar, op.p_total_bar, C.c_to_k(op.temp_c)),
         applicable=applicable, note=note,
+        shear_clamped=shear != cor.clamped_shear(shear),
     )
 
 

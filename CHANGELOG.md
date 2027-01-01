@@ -1,6 +1,16 @@
 # Changelog
 
 ## [Unreleased]
+- FIX (standards): wall shear is held inside the NORSOK M-506 Table 3 range
+  [1, 150] Pa; out-of-range Monte Carlo rows are flagged (5406 of 12,000).
+- FIX (standards): Eq.22 friction exponent 0.33 as printed (was 1/3); oil/water
+  viscosity per Eqs.23-26 (was a linear watercut blend).
+- FIX: reference elbow wall 10.97 mm, NPS 6 Sch 80 (was 12.7 mm, the NPS 8 value).
+- DOCS: 0.3 mm/yr line and 200 ppmw scenario are assumed, not P-002 values; new
+  limitations (gas density, bare-steel proxy, mean-rate remaining life).
+- Regenerated dataset and figures: median 9.81 mm/yr (was 11.04), p95 44.9 (was
+  55.6), erosion 2.6% (was 2.3%), synergy 5.1% (was 15.4%), surrogate R2 0.988.
+  Driver ranking unchanged. 475 tests. The entries below are the earlier round.
 - FIX (physics): DNV bend impact angle now follows Eq.8.15, alpha = atan(1/sqrt(2 R/D)):
   30.0 deg at R/D=1.5 (was 22.2 deg), bend erosion x1.37 at that geometry. The QC gate
   and tests had pinned the old form and now use the hand value.

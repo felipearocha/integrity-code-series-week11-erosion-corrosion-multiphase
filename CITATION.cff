@@ -13,7 +13,7 @@ url: "https://github.com/felipearocha/integrity-code-series-week11-erosion-corro
 abstract: >
   Coupled erosion-corrosion simulation of sand-laden CO2 multiphase production
   piping at 90-degree elbows. Combines the DNV-RP-O501 Rev.4.2 particle-erosion
-  bend model (designated by NORSOK P-002), the NORSOK M-506:2017 CO2 corrosion
+  bend model (referenced by NORSOK P-002), the NORSOK M-506:2017 CO2 corrosion
   model (9-node Kt table, wall-shear term, fugacity coefficient), Beggs-Brill
   (1973) multiphase flow-regime classification, an ASTM G119 erosion-corrosion
   synergy decomposition driven by protective-scale removal, a wall-loss field

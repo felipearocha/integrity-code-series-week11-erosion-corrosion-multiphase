@@ -33,6 +33,13 @@ def clamped_fugacity(p_co2_bar: float, p_total_bar: float, t_k: float) -> float:
     return min(max(f_co2, C.NORSOK_FCO2_MIN), C.NORSOK_FCO2_MAX)
 
 
+def clamped_shear(shear_pa: float) -> float:
+    """Wall shear held inside the [1, 150] Pa input range of the model.
+    [SOURCE: NORSOK M-506:2017 Clause 7.1, Table 3]  T1
+    """
+    return min(max(shear_pa, C.NORSOK_S_MIN), C.NORSOK_S_MAX)
+
+
 def shear_exponent(f_co2: float) -> float:
     """Exponent of (S/19) in the rate equation: 0.146 + 0.0324*log10(fCO2).
     [SOURCE: NORSOK M-506:2017 Clause 5.2, Eqs.1-2]  T1
@@ -73,7 +80,7 @@ def _cr_at_node(t_node: int, f_co2: float, shear_pa: float, ph: float) -> float:
         exp_fco2 = C.NORSOK_FCO2_EXP_LOWT
     else:
         exp_fco2 = C.NORSOK_FCO2_EXP_STD
-    shear_term = (max(shear_pa, 1e-9) / C.NORSOK_S_REF) ** shear_exponent(f_co2)
+    shear_term = (shear_pa / C.NORSOK_S_REF) ** shear_exponent(f_co2)
     return kt * f_co2 ** exp_fco2 * shear_term * fph
 
 
@@ -81,11 +88,13 @@ def corrosion_rate(t_c: float, p_co2_bar: float, p_total_bar: float,
                    shear_pa: float, ph: float) -> float:
     """NORSOK M-506:2017 CO2 corrosion rate [mm/year] at arbitrary temperature
     via linear interpolation between the bracketing tabulated nodes (per the
-    standard's stated method).
+    standard's stated method). Temperature, pH, fCO2 and wall shear outside the
+    model's input ranges are held at the nearest limit.
     [SOURCE: NORSOK M-506:2017 Clause 5.2]  T1
     """
     t_k = C.c_to_k(t_c)
     f_co2 = clamped_fugacity(p_co2_bar, p_total_bar, t_k)
+    shear_pa = clamped_shear(shear_pa)
     temps = C.NORSOK_KT_TEMPS
 
     t_clamped = min(max(t_c, temps[0]), temps[-1])

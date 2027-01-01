@@ -84,3 +84,16 @@ def test_high_gas_gives_distributed():
 def test_resolve_flow_diameters(d):
     fs = mpf.resolve_flow(0.01, 0.1, d, watercut=0.5)
     assert fs.rho_m > 0 and fs.mu_m > 0
+
+
+def test_oil_water_viscosity_follows_m506_emulsion_equations():
+    # M-506:2017 Clause 8.4: at the default inversion watercut 0.5 the dispersion
+    # has 7.06 times the oil viscosity. Eq.26 water at 60 C by hand:
+    # 1.002*10**((-1.3272*40 - 0.001053*40**2)/165) = 0.46653 cP.
+    at_inversion = mpf.resolve_flow(0.01, 0.01, 0.1, watercut=0.5, temp_c=60.0)
+    assert at_inversion.mu_m == pytest.approx(0.5 * 7.06 * 0.0011 + 0.5 * 3.0e-5, rel=1e-9)
+    assert mpf.water_viscosity(60.0) == pytest.approx(4.6653e-4, rel=1e-4)
+    assert mpf.oil_water_viscosity(0.0011, 4.6653e-4, 0.0) == pytest.approx(0.0011)
+    assert mpf.oil_water_viscosity(0.0011, 4.6653e-4, 1.0) == pytest.approx(4.6653e-4)
+    assert mpf.oil_water_viscosity(0.0011, 4.6653e-4, 0.5 + 1e-9) == pytest.approx(
+        7.06 * 0.0011, rel=1e-6)
