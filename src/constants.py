@@ -32,8 +32,8 @@ WALL_THICKNESS_MM = 10.97  # reference elbow wall [mm]: NPS 6 Sch 80
 
 # ----------------------------------------------------------------------------
 # 1) DNV-RP-O501 Rev.4.2 (2007) ductile erosion model -- PRIMARY EROSION ENGINE
-#    Designated by NORSOK P-002 Clause 8.6.4 (library copy) as the empirical
-#    particle-erosion model for standard pipework components.
+#    NORSOK P-002:2023 Clause 8.6.4 (note) refers to it for particle erosion
+#    in standard pipework components.
 # ----------------------------------------------------------------------------
 DNV_K_STEEL = 2.0e-9   # material constant K [(m/s)^-n]
 DNV_N_STEEL = 2.6      # velocity exponent n [-]
@@ -122,7 +122,7 @@ P002_LOSS_SAND_KG = 1000.0
 P002_LOSS_SAND_HOURS = 4.0
 P002_VEL_LIMIT_CS = 10.0
 P002_VEL_LIMIT_CRA = 25.0
-# [SOURCE: NORSOK P-002 Clauses 8.5.2, 8.6.4 - library controlled copy]  T1
+# [SOURCE: NORSOK P-002:2023 Clauses 8.6.2-8.6.4 - library controlled copy]  T1
 
 # ----------------------------------------------------------------------------
 # 4) Elbow hydrodynamics / mass transfer

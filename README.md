@@ -84,7 +84,7 @@ standard or paper. A full styled reference is in
 [`docs/equations.html`](docs/equations.html) —
 [**view it rendered**](https://htmlpreview.github.io/?https://github.com/felipearocha/integrity-code-series-week11-erosion-corrosion-multiphase/blob/main/docs/equations.html).
 
-### Sand erosion — DNV-RP-O501 Rev.4.2 (designated by NORSOK P-002 Clause 8.6.4)
+### Sand erosion — DNV-RP-O501 Rev.4.2 (referenced by NORSOK P-002 Clause 8.6.4)
 
 Characteristic bend impact angle (Eq. 8.15) and bend erosion rate (Eq. 8.21):
 
