@@ -5,7 +5,7 @@ Spatial wall-loss map over the elbow surface (bend angle vs circumference) after
 a service interval. The angular shear profile is a PRESCRIBED analytical shape
 fitted to the peak locations reported by El-Gammal 2010 / Kim 2021 (extrados peak
 ~37 deg; a stronger intrados inlet peak), NOT a resolved CFD field. Wall loss is
-clamped to the pipe wall (12.7 mm). The field is CO2-corrosion-dominated with an
+clamped to the pipe wall (10.97 mm). The field is CO2-corrosion-dominated with an
 erosion/synergy contribution; the split is shown in the title.
 """
 from __future__ import annotations

@@ -25,9 +25,10 @@ T_ABS = 273.15         # 0 C in K
 RHO_STEEL = 7800.0     # steel density [kg/m^3]
 # [SOURCE: DNV-RP-O501 Rev.4.2 (2007) Table 7-2, rho_t for steel grades]  T1
 
-WALL_THICKNESS_MM = 12.7   # nominal wall of the target elbow [mm] (Sch-80 ~6" NPS)
+WALL_THICKNESS_MM = 10.97  # reference elbow wall [mm]: NPS 6 Sch 80
+# One assumed wall serves every scenario, including the other sampled diameters.
 # Metal loss is physically bounded by this: a wall-loss field can never exceed it
-# (the pipe perforates first). [SOURCE: ASME B36.10M nominal wall - practitioner]  T3
+# (the pipe perforates first). [SOURCE: ASME B36.10M, NPS 6 Sch 80 nominal wall - practitioner]  T3
 
 # ----------------------------------------------------------------------------
 # 1) DNV-RP-O501 Rev.4.2 (2007) ductile erosion model -- PRIMARY EROSION ENGINE

@@ -35,7 +35,7 @@ class Operating:
     r_over_d: float = 1.5
     rho_g: float = 50.0
     component: str = "elbow"
-    t_nominal_mm: float = 12.7
+    t_nominal_mm: float = C.WALL_THICKNESS_MM
     p_h2s_bar: float = 0.0
 
 

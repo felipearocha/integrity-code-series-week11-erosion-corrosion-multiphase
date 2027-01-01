@@ -123,3 +123,10 @@ def test_wall_loss_field_does_not_extrapolate_local_shear():
     # Mean shear at the 150 Pa limit: local peaks above it must not raise the rate.
     _, _, loss = ef.wall_loss_field(150.0, 0.0, 1.0, 1.0, 1.0, f_co2=1.0)
     assert max(max(row) for row in loss) == pytest.approx(1.0)
+
+
+def test_reference_wall_is_nps6_sch80():
+    # ASME B36.10M: NPS 6 Sch 80 wall = 10.97 mm (the reference elbow is 6 in).
+    from src import ec_model as ecm
+    assert C.WALL_THICKNESS_MM == 10.97
+    assert ecm.Operating(0.01, 0.1, 0.1524, 60, 60, 1.0, 5.5).t_nominal_mm == 10.97

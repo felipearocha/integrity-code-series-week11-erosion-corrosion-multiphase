@@ -40,7 +40,7 @@ The elbow wall-loss field uses a PRESCRIBED angular shear profile whose peak
 locations are fitted to the pattern reported by El-Gammal et al. 2010 / Kim et
 al. 2021 (an extrados feature ~37 deg plus a stronger intrados inlet peak, which
 carries the global maximum) - this is an input shape fitted to the experiment,
-not a resolved CFD field. Metal loss is clamped to the pipe wall (12.7 mm) and
+not a resolved CFD field. Metal loss is clamped to the pipe wall (10.97 mm, NPS 6 Sch 80) and
 the visuals report time-to-perforation.
 
 Under the sampled operating envelope the wall loss is **CO2-corrosion-dominated**:
@@ -152,7 +152,7 @@ Symbols, all in mm/yr: $T$ total wastage; $W_0$ pure erosion; $C_0$ pure corrosi
 \mathrm{loss}(\theta,\varphi,t) = \min\left(\dot{L}(\theta,\varphi)\,t,\; t_\mathrm{wall}\right)
 ```
 
-Symbols: $\theta$ position around the bend; $\varphi$ circumferential position; $\dot{L}$ local $T$ rate [mm/yr]; $t_\mathrm{wall}=12.7$ mm. Local corrosion scales as the local-to-mean shear ratio raised to the NORSOK shear exponent above, and local erosion as the velocity ratio to the power $n$.
+Symbols: $\theta$ position around the bend; $\varphi$ circumferential position; $\dot{L}$ local $T$ rate [mm/yr]; $t_\mathrm{wall}=10.97$ mm. Local corrosion scales as the local-to-mean shear ratio raised to the NORSOK shear exponent above, and local erosion as the velocity ratio to the power $n$.
 
 ### Fitness-for-service — API 579-1 Part 5 (RSF with Folias factor)
 
