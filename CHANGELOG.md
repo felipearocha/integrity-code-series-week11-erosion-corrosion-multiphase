@@ -1,6 +1,9 @@
 # Changelog
 
 ## [Unreleased]
+- FIX (figure): the wall-loss GIF ends just after the sand-laden case reaches the
+  wall (2.50 yr, was 6 yr of mostly flat colour); the right panel shows both
+  through-wall times (2.3 and 5.3 yr). 476 tests.
 - FIX (standards): wall shear is held inside the NORSOK M-506 Table 3 range
   [1, 150] Pa; out-of-range Monte Carlo rows are flagged (5406 of 12,000).
 - FIX (standards): Eq.22 friction exponent 0.33 as printed (was 1/3); oil/water

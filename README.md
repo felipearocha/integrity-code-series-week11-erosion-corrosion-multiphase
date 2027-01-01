@@ -5,7 +5,7 @@
 [![CI](https://github.com/felipearocha/integrity-code-series-week11-erosion-corrosion-multiphase/actions/workflows/ci.yml/badge.svg)](https://github.com/felipearocha/integrity-code-series-week11-erosion-corrosion-multiphase/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
-[![Tests: 475 passing](https://img.shields.io/badge/tests-475%20passing-brightgreen.svg)](tests)
+[![Tests: 476 passing](https://img.shields.io/badge/tests-476%20passing-brightgreen.svg)](tests)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21114866.svg)](https://doi.org/10.5281/zenodo.21114866)
 
 ---
@@ -179,7 +179,7 @@ python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\act
 pip install -r requirements.txt
 python run_all.py                 # benchmarks + dataset + all visuals
 python validation/benchmarks.py   # QC Gate 1 (14 hand-calcs)
-python -m pytest tests/ -q        # 475 tests
+python -m pytest tests/ -q        # 476 tests
 ```
 
 ## Repository Structure
@@ -200,7 +200,7 @@ src/
   cybersecurity.py      audit chain + sensor validation + fingerprint
 validation/benchmarks.py   QC Gate 1 analytical hand-calcs
 viz/                    plot_hero.py, plot_secondary.py, plot_gif.py
-tests/                  475 tests across 12 modules
+tests/                  476 tests across 12 modules
 assets/                 hero, 6 secondary PNGs, GIF, dataset, surrogate metrics
 docs/equations.html     rendered (MathJax) governing-equations reference
 ```

@@ -55,3 +55,10 @@ def test_dataset_min_rows():
     with open(os.path.join(_ASSETS, "mc_dataset.csv")) as f:
         n = sum(1 for _ in f) - 1  # minus header
     assert n >= 10000
+
+
+def test_gif_horizon_follows_first_through_wall():
+    from viz.plot_gif import animation_end_years
+    # 10.97 mm / 4.75 mm/yr = 2.31 yr, next quarter year is 2.50
+    assert animation_end_years(10.97 / 4.75) == 2.5
+    assert animation_end_years(float("inf")) == 6.0
