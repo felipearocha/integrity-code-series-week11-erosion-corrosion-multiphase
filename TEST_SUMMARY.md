@@ -15,7 +15,7 @@
 | Surrogate | test_surrogate.py | GBR train/test, R2, finite predictions |
 | Cybersecurity | test_cybersecurity.py | Hash-chain tamper detection, sensor validation, fingerprint |
 | Visualization | test_visualization.py | Asset existence, PNG headers, GIF >=50 frames, dataset >=10k rows |
-| Regression | test_physics_corrections.py | Audit fixes: bend erosion, wall-loss clamp, transition holdup, Eq.22 cube root, fCO2 window, Part 5 RSF |
+| Regression | test_physics_corrections.py | Audit fixes: bend erosion, wall-loss clamp, transition holdup, Eq.22 exponent, fCO2 window, Part 5 RSF |
 
 ## QC Gates
 - Gate 1 (Physics): 14/14 analytical hand-calcs pass (validation/benchmarks.py)

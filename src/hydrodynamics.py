@@ -18,14 +18,14 @@ def norsok_wall_shear(rho_m: float, u_m: float, diameter_m: float,
                       mu_m: float, roughness_m: float = C.PIPE_ROUGHNESS) -> float:
     """Mean wall shear stress (NORSOK M-506:2017 Eq.21-22):
         S = 0.5 * rho_m * f * u_m^2
-        f = 0.001375 * [1 + (20000*k/D + 1e6*mu_m/(rho_m*u_m*D))^(1/3)]
+        f = 0.001375 * [1 + (20000*k/D + 1e6*mu_m/(rho_m*u_m*D))^0.33]
     Returns S in Pa.
     [SOURCE: NORSOK M-506:2017 Clause 8.4, Eqs.21-22]  T1
     """
     if u_m <= 0 or diameter_m <= 0 or rho_m <= 0:
         raise ValueError("rho_m, u_m, diameter must be positive")
     term = 20000.0 * roughness_m / diameter_m + 1.0e6 * mu_m / (rho_m * u_m * diameter_m)
-    f = C.NORSOK_FRICTION_C * (1.0 + term ** (1.0 / 3.0))   # Eq.22 cube root
+    f = C.NORSOK_FRICTION_C * (1.0 + term ** C.NORSOK_FRICTION_EXP)   # Eq.22
     return 0.5 * rho_m * f * u_m ** 2
 
 

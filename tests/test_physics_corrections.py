@@ -8,7 +8,7 @@ These encode the CORRECT physics that the audit found wrong or unbounded:
     loss cannot exceed the wall).
   - Beggs-Brill transition holdup must use the A-weighted interpolation, not a
     flat 0.5 blend.
-  - NORSOK Eq.22 friction uses the cube root (1/3), not 0.33.
+  - NORSOK Eq.22 friction uses the exponent as printed in the 2017 edition (0.33).
   - corrosion_rate must not silently extrapolate fCO2 outside NORSOK's window.
   - A proper API 579 Part-5 Level-1 RSF uses the Folias bulging factor Mt.
 
@@ -75,13 +75,13 @@ def test_beggs_brill_transition_holdup_is_A_weighted():
     assert abs(got - expected) < 1e-6, f"transition holdup not A-weighted: {got:.4f} vs {expected:.4f}"
 
 
-def test_norsok_friction_uses_cube_root():
-    # Eq.22 bracket is raised to 1/3, not 0.33.
+def test_norsok_friction_uses_printed_exponent():
+    # M-506:2017 Clause 8.4, Eq.22 prints the exponent as 0.33.
     s = hyd.norsok_wall_shear(1000.0, 3.0, 0.1, 1.0e-3)
     term = 20000.0 * C.PIPE_ROUGHNESS / 0.1 + 1.0e6 * 1.0e-3 / (1000.0 * 3.0 * 0.1)
-    f = C.NORSOK_FRICTION_C * (1.0 + term ** (1.0 / 3.0))
+    f = C.NORSOK_FRICTION_C * (1.0 + term ** 0.33)
     expected = 0.5 * 1000.0 * f * 3.0 ** 2
-    assert abs(s - expected) / expected < 1e-6, f"friction not cube-root: {s:.4f} vs {expected:.4f}"
+    assert abs(s - expected) / expected < 1e-6, f"friction exponent differs from Eq.22: {s:.4f} vs {expected:.4f}"
 
 
 def test_corrosion_rate_guards_fco2_envelope():

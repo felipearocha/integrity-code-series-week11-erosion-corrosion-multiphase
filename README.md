@@ -129,7 +129,7 @@ Symbols: $q_L$, $q_g$ liquid and gas volumetric flow [m³/s]; $\lambda_L$ no-sli
 ### Wall shear and mass transfer (NORSOK Eqs. 21–22 · Berger-Hau)
 
 ```math
-\tau_w = \tfrac{1}{2}\rho_m f\,u_m^2, \qquad f = 0.001375\left[1 + \left(\frac{2\times10^4\,\varepsilon}{D} + \frac{10^6\,\mu_m}{\rho_m u_m D}\right)^{1/3}\right]
+\tau_w = \tfrac{1}{2}\rho_m f\,u_m^2, \qquad f = 0.001375\left[1 + \left(\frac{2\times10^4\,\varepsilon}{D} + \frac{10^6\,\mu_m}{\rho_m u_m D}\right)^{0.33}\right]
 ```
 
 ```math

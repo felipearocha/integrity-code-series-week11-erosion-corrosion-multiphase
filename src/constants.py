@@ -107,6 +107,7 @@ NORSOK_PCO2_PH2S_RATIO_MIN = 20.0
 # [SOURCE: NORSOK M-506:2017 Tables 3-6 + Rev.3 notes]  T1
 
 NORSOK_FRICTION_C = 0.001375
+NORSOK_FRICTION_EXP = 0.33
 # [SOURCE: NORSOK M-506:2017 Clause 8.4, Eq.22]  T1
 
 # ----------------------------------------------------------------------------
