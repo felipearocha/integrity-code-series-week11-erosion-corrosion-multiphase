@@ -7,9 +7,12 @@ Sampling ranges track the NORSOK M-506:2017 applicability envelope and the
 NORSOK P-002 sand-load design basis. NOTE: p_co2_bar is sampled over [0.1, 10]
 which is NORSOK's window on CO2 FUGACITY, not partial pressure; since the
 fugacity coefficient a<=1 across the sampled T/P envelope the realised fCO2 sits
-at or below pCO2. corrosion_rate() clamps fCO2 into [0.1, 10] so no sample is
-silently extrapolated outside the standard.
-[SOURCE: NORSOK M-506:2017 Tables 3-6; NORSOK P-002 Clause 8.6.4]  T1
+at or below pCO2. Wall shear is computed, not sampled, and a large share of the
+samples lies outside the model's [1, 150] Pa range. corrosion_rate() holds fCO2
+and wall shear at the range limits; rows with out-of-range shear carry
+shear_clamped = 1. Their corrosion rate is the value at the limit, and M-506
+Clause 8.4 warns that high shear can give rates well above the model.
+[SOURCE: NORSOK M-506:2017 Clause 7.1 Table 3, Clause 8.4; P-002 Clause 8.6.4]  T1
 """
 from __future__ import annotations
 
@@ -100,6 +103,7 @@ def run(n: int = 10000, seed: int = 11) -> MCDataset:
             "synergy_mm_yr": res.synergy_mm_yr,
             "total_mm_yr": res.total_mm_yr,
             "regime": res.regime,
+            "shear_clamped": int(res.shear_clamped),
         })
     return MCDataset(rows=rows, feature_names=FEATURES, target_name=TARGET)
 

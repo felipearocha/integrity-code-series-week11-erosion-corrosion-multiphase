@@ -56,6 +56,7 @@ class ECResult:
     f_co2: float
     applicable: bool
     note: str
+    shear_clamped: bool   # wall shear outside the M-506 range, held at the limit
 
 
 def evaluate(op: Operating) -> ECResult:
@@ -102,6 +103,7 @@ def evaluate(op: Operating) -> ECResult:
         corrosion_augmentation=sr.corrosion_augmentation,
         f_co2=cor.clamped_fugacity(op.p_co2_bar, op.p_total_bar, C.c_to_k(op.temp_c)),
         applicable=applicable, note=note,
+        shear_clamped=shear != cor.clamped_shear(shear),
     )
 
 

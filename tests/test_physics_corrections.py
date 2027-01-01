@@ -106,3 +106,20 @@ def test_api579_rsf_uses_folias_bulging_factor():
                              lta_length_mm=400.0, radius_mm=150.0)
     assert 0.0 <= rsf_long < rsf_short <= 1.0, (
         f"Part-5 RSF must fall with flaw length via Mt: short={rsf_short:.3f} long={rsf_long:.3f}")
+
+
+def test_corrosion_rate_holds_wall_shear_inside_table_3_range():
+    # M-506:2017 Table 3: wall shear stress 1 to 150 Pa. Eq.1 at 60 C, fCO2 from
+    # Eq.7, pH 4.0 (Table 2: 1.836 - 0.1818*4), shear held at 150 Pa.
+    f = 10 ** (60.0 * (0.0031 - 1.4 / 333.15))
+    expected = (10.695 * f ** 0.62 * (150.0 / 19.0) ** (0.146 + 0.0324 * math.log10(f))
+                * (1.836 - 0.1818 * 4.0))
+    assert cor.corrosion_rate(60.0, 1.0, 60.0, 900.0, 4.0) == pytest.approx(expected)
+    assert cor.corrosion_rate(60.0, 1.0, 60.0, 0.2, 4.0) == pytest.approx(
+        cor.corrosion_rate(60.0, 1.0, 60.0, 1.0, 4.0))
+
+
+def test_wall_loss_field_does_not_extrapolate_local_shear():
+    # Mean shear at the 150 Pa limit: local peaks above it must not raise the rate.
+    _, _, loss = ef.wall_loss_field(150.0, 0.0, 1.0, 1.0, 1.0, f_co2=1.0)
+    assert max(max(row) for row in loss) == pytest.approx(1.0)

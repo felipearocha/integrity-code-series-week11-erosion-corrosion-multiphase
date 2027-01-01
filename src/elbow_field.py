@@ -44,9 +44,13 @@ def wall_loss_field(s_mean: float, e0_bend: float, c0_protected: float,
             s_local = w_ext * shear_ext[i] + w_int * shear_int[i]
             # local corrosion scales with local/mean shear via the NORSOK shear
             # term (Eqs.1-2); the 5 C node has no shear term and is not special-cased
-            shear_scale = (s_local / s_mean) ** s_exp if s_mean > 0 else 1.0
-            c0_loc = c0_protected * shear_scale
-            cbare_loc = c0_bare * shear_scale
+            # both the scaled and the bare-steel proxy shear stay inside the
+            # Table 3 range, as in corrosion_rate()
+            ratio = s_local / s_mean if s_mean > 0 else 1.0
+            s_bare = cor.clamped_shear(max(s_mean * 3.0, 50.0))
+            c0_loc = c0_protected * (cor.clamped_shear(s_mean * ratio)
+                                     / cor.clamped_shear(s_mean)) ** s_exp
+            cbare_loc = c0_bare * (cor.clamped_shear(s_bare * ratio) / s_bare) ** s_exp
             # local erosion scales with local velocity; shear~v^2 so
             # velocity ratio = sqrt(shear ratio); erosion ~ v^2.6
             vel_ratio = (s_local / s_mean) ** 0.5 if s_mean > 0 else 1.0
