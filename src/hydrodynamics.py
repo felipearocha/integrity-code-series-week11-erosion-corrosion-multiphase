@@ -5,7 +5,7 @@ elbow/bend enhancement.
 [SOURCE: NORSOK M-506:2017 Clause 8.4, Eqs.21-22 wall shear]  T1
 [SOURCE: Berger & Hau (1977) Sh = 0.0165 Re^0.86 Sc^0.33]  T1
 [SOURCE: Blasius (1913) Fanning f = 0.0791 Re^-0.25]  T1
-[SOURCE: El-Gammal et al. 2010; Kim et al. 2021 elbow peak location]  T1
+[SOURCE: assumed elbow shear profile, loosely after El-Gammal et al. 2010 wear]  T3
 """
 from __future__ import annotations
 
@@ -56,10 +56,11 @@ def mass_transfer_coefficient(sherwood: float, diameter_m: float,
 
 
 def geometry_enhancement(component: str) -> float:
-    """Component MTC enhancement vs straight pipe, matching the severity
-    ordering measured by Kim et al. 2021 (KAERI):
+    """Component MTC enhancement vs straight pipe (diagnostic only):
         straight < after-elbow < single elbow < elbow-after-orifice
-    [SOURCE: derived T2 from Kim et al. 2021 - library copy]  T2
+    Factors are assumed. Kim et al. 2021 (FAC) gives this ordering for the last
+    three; its lowest case is a straight pipe after an orifice, not a plain one.
+    [SOURCE: assumed magnitudes]  T3
     """
     table = {
         "straight": C.ENH_STRAIGHT,
@@ -76,20 +77,19 @@ def elbow_angular_shear_profile(s_mean: float, n_points: int = 73):
     """Angular distribution of wall shear around a 90 deg elbow (0..90 deg).
 
     This is a PRESCRIBED analytical shape (two hand-fitted Gaussian bumps), not a
-    resolved CFD/flow solution. Its peak LOCATIONS are set to match the pattern
-    reported by El-Gammal 2010 / Kim 2021 (extrados peak ~37 deg; an early
-    intrados inlet peak), but the amplitudes and widths are tuned parameters. It
-    is therefore an input shape fitted to the experiment, not evidence that the
-    physics reproduces the experiment.
+    resolved CFD/flow solution, and it is not validated. It borrows two wear
+    features from El-Gammal et al. 2010 (abstract): elevated wear at the intrados
+    inlet, and on the extrados from 37 deg to the exit. It does not reproduce the
+    latter: the extrados curve peaks near 38 deg and falls toward the exit.
     Returns (angles_deg, shear_extrados, shear_intrados).
-    [SOURCE: peak locations El-Gammal 2010 / Kim 2021; profile shape = tuned fit]  T3
+    [SOURCE: assumed profile shape]  T3
     """
     angles = [90.0 * i / (n_points - 1) for i in range(n_points)]
     extrados = []
     intrados = []
     peak = C.ELBOW_EXTRADOS_PEAK_DEG
     for a in angles:
-        # extrados: Gaussian-like bump centred at 37 deg, then sustained to exit
+        # extrados: Gaussian-like bump centred at 37 deg plus a linear ramp
         bump = math.exp(-((a - peak) / 22.0) ** 2)
         sustained = 0.45 * (a / 90.0)
         ext = s_mean * (1.0 + 1.1 * bump + sustained)

@@ -1,6 +1,14 @@
 # Changelog
 
 ## [Unreleased]
+- FIX (data): Kim et al. 2021 Table 2 pipe-specimen FAC rates 0.54 / 0.8 / 0.99
+  mm/yr belong to 7 / 10 / 12 m/s; they were plotted at 2 / 4 / 7 m/s. Figure
+  renamed to kaeri_fac_rates.png and labelled as context, not a benchmark.
+- FIX (claims): the elbow shear profile is now stated as assumed and not
+  validated; Kim 2021 is no longer cited for its peak locations, and the 37 deg
+  figure is described as the El-Gammal 2010 abstract reports it (onset of extrados wear, not a
+  peak). Component MTC factors tagged assumed (T3). No model results change.
+  477 tests.
 - FIX (figure): the wall-loss GIF ends just after the sand-laden case reaches the
   wall (2.50 yr, was 6 yr of mostly flat colour); the right panel shows both
   through-wall times (2.3 and 5.3 yr). 476 tests.

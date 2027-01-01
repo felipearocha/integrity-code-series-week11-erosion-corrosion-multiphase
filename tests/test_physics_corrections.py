@@ -130,3 +130,9 @@ def test_reference_wall_is_nps6_sch80():
     from src import ec_model as ecm
     assert C.WALL_THICKNESS_MM == 10.97
     assert ecm.Operating(0.01, 0.1, 0.1524, 60, 60, 1.0, 5.5).t_nominal_mm == 10.97
+
+
+def test_kim2021_table2_as_printed():
+    # Kim et al. 2021 NET 53:3003, Table 2 (p. 3005), columns 2/4/7/10/12 m/s.
+    assert C.KIM2021_FAC_PIPE == {7: 0.54, 10: 0.80, 12: 0.99}
+    assert C.KIM2021_FAC_CYLINDER == {2: 0.83, 4: 1.38, 10: 9.1}

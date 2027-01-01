@@ -3,8 +3,8 @@ plot_hero.py - HERO visual: erosion-corrosion wall-loss field on a 90 deg elbow.
 
 Spatial wall-loss map over the elbow surface (bend angle vs circumference) after
 a service interval. The angular shear profile is a PRESCRIBED analytical shape
-fitted to the peak locations reported by El-Gammal 2010 / Kim 2021 (extrados peak
-~37 deg; a stronger intrados inlet peak), NOT a resolved CFD field. Wall loss is
+assumed (extrados bump ~37 deg; a stronger intrados inlet peak, loosely after
+El-Gammal 2010 wear), NOT a resolved CFD field and not validated. Wall loss is
 clamped to the pipe wall (10.97 mm). The field is CO2-corrosion-dominated with an
 erosion/synergy contribution; the split is shown in the title.
 """

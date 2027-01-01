@@ -136,18 +136,32 @@ BLASIUS_C = 0.0791
 BLASIUS_EXP = -0.25
 # [SOURCE: Blasius (1913); Bird-Stewart-Lightfoot Transport Phenomena]  T1
 
-ELBOW_EXTRADOS_PEAK_DEG = 37.0   # extrados shear-peak location [deg] (from the papers)
-ELBOW_INTRADOS_FACTOR = 1.37     # tuned intrados/extrados peak amplitude ratio
-# The ~37 deg extrados peak location is reported by the papers; the amplitude
-# ratio and the Gaussian shape parameters are hand-fitted, NOT read directly
-# from a controlled copy. [SOURCE: peak location El-Gammal et al. 2010 / Kim
-# et al. 2021; amplitude ratio + profile shape = tuned fit]  T2/T3
+ELBOW_EXTRADOS_PEAK_DEG = 37.0   # centre of the assumed extrados bump [deg]
+ELBOW_INTRADOS_FACTOR = 1.37     # multiplier on the assumed intrados bump
+# El-Gammal et al. 2010 (abstract; full text not checked) reports increased
+# extrados WEAR starting 37 deg from the inlet and lasting to the exit, and a
+# maximum intrados wear about 37% above the extrados one, on hydrocal elbows in
+# single-phase water at Re 40,000. The abstract gives no shear profile and no 37 deg peak.
+# Centring a bump at 37 deg and using 1.37 as its multiplier are modelling
+# assumptions; the resulting intrados/extrados max shear ratio is 1.10, not
+# 1.37.  [SOURCE: assumed profile shape]  T3
 
 ENH_STRAIGHT = 1.00
 ENH_AFTER_ELBOW = 1.4
 ENH_ELBOW = 2.0
 ENH_ELBOW_AFTER_ORIFICE = 3.0
-# [SOURCE: derived T2 to match severity ordering in Kim et al. 2021 - library]  T2
+# Magnitudes are ASSUMED. Only the ordering follows Kim et al. 2021 Summary 3
+# (FAC, 95th percentile): straight pipe after orifice < straight pipe after
+# elbow < elbow < elbow after orifice. The paper gives no factor relative to an
+# undisturbed straight pipe. Used for the MTC diagnostic only.  [SOURCE: assumed]  T3
+
+# Kim et al. (2021) Nucl. Eng. Technol. 53:3003-3011, Table 2 (p. 3005):
+# flow rate [m/s] -> average FAC rate [mm/yr], SA106 Gr B, deaerated water at
+# 150 C. Single-phase FAC: no CO2, no sand. Plotted for context; no model output
+# is compared with it. Cylinder velocity is the peripheral velocity.
+KIM2021_FAC_PIPE = {7: 0.54, 10: 0.80, 12: 0.99}      # 50 mm ID straight pipe
+KIM2021_FAC_CYLINDER = {2: 0.83, 4: 1.38, 10: 9.1}    # rotating cylinder
+# [SOURCE: Kim et al. 2021 Table 2, CC BY 4.0]  T1
 
 # ----------------------------------------------------------------------------
 # 5) ASTM G119 synergy framework
