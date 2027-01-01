@@ -5,7 +5,7 @@ plot_secondary.py - Secondary visuals (all from real model output):
   3. Wall shear stress vs NORSOK corrosion rate (with scale-stripping zone)
   4. Sensitivity tornado (surrogate feature importance)
   5. Monte Carlo total wall-loss-rate distribution
-  6. NORSOK Kt temperature curve + KAERI experimental FAC overlay
+  6. NORSOK Kt temperature curve + KAERI FAC measurements (context only)
 """
 from __future__ import annotations
 
@@ -171,8 +171,8 @@ def mc_distribution():
     return out
 
 
-def kaeri_validation():
-    """NORSOK Kt curve + KAERI 2021 experimental FAC-rate vs flow overlay."""
+def kaeri_fac_rates():
+    """NORSOK Kt curve beside KAERI 2021 FAC rates (not compared with the model)."""
     fig, (ax0, ax1) = plt.subplots(1, 2, figsize=(13, 5), dpi=300)
     # left: Kt curve
     temps = list(C.NORSOK_KT_TEMPS)
@@ -187,32 +187,28 @@ def kaeri_validation():
     ax0.set_title("(a) NORSOK Kt vs temperature (Table 1, 2017)", fontsize=11,
                   loc="left", fontweight="bold")
     _style(ax0)
-    # right: KAERI experimental FAC rate vs flow (Table 2, library copy)
-    flow = [2, 4, 7, 10, 12]
-    pipe = [0.54, 0.8, 0.99, None, None]
-    cyl = [0.83, 1.38, None, 9.1, None]
-    fp = [(f, v) for f, v in zip(flow, pipe) if v is not None]
-    fc = [(f, v) for f, v in zip(flow, cyl) if v is not None]
-    ax1.plot([f for f, _ in fp], [v for _, v in fp], "s-", color=P["steel"],
-             lw=2, ms=8, label="pipe specimen (KAERI 2021)")
-    ax1.plot([f for f, _ in fc], [v for _, v in fc], "^-", color=P["dark_red"],
-             lw=2, ms=8, label="cylindrical specimen (KAERI 2021)")
+    # right: Kim et al. 2021 Table 2
+    for data, marker, color, label in (
+            (C.KIM2021_FAC_PIPE, "s-", P["steel"], "straight pipe, 50 mm ID"),
+            (C.KIM2021_FAC_CYLINDER, "^-", P["dark_red"], "rotating cylinder")):
+        ax1.plot(list(data), list(data.values()), marker, color=color, lw=2,
+                 ms=8, label=label)
     ax1.set_xlabel("Flow rate [m/s]", fontsize=10)
-    ax1.set_ylabel("FAC rate [mm/yr]  @150 C", fontsize=10)
-    ax1.set_title("(b) KAERI 2021 experimental FAC benchmark", fontsize=11,
+    ax1.set_ylabel("FAC rate [mm/yr]  at 150 C", fontsize=10)
+    ax1.set_title("(b) Measured FAC, single-phase water (context only)", fontsize=11,
                   loc="left", fontweight="bold")
     ax1.legend(frameon=False, fontsize=8)
     _style(ax1)
-    fig.text(0.99, -0.03, "Data: Kim et al. Nucl Eng Tech 53 (2021) 3003-3011 Table 2 (library copy)",
+    fig.text(0.99, -0.03, "Data: Kim et al. Nucl Eng Tech 53 (2021) 3003-3011 Table 2. Deaerated water, no CO2 or sand; not compared with the model.",
              ha="right", va="bottom", fontsize=7, color=P["steel"])
-    out = os.path.join(_ASSETS, "kaeri_validation.png")
+    out = os.path.join(_ASSETS, "kaeri_fac_rates.png")
     fig.savefig(out, dpi=300, bbox_inches="tight", facecolor="white"); plt.close(fig)
     return out
 
 
 def build_all():
     outs = [flow_regime_map(), synergy_decomposition(), shear_vs_corrosion(),
-            sensitivity_tornado(), mc_distribution(), kaeri_validation()]
+            sensitivity_tornado(), mc_distribution(), kaeri_fac_rates()]
     for o in outs:
         if o:
             print("wrote", os.path.basename(o))

@@ -2,10 +2,10 @@
 elbow_field.py - Spatial wall-loss field around a 90 deg elbow over service time.
 
 Combines the DNV erosion bend rate, the NORSOK corrosion rate (shear-dependent),
-the G119 synergy, and the experimentally observed angular shear distribution to
+the G119 synergy, and an assumed angular shear distribution to
 produce a 2D wall-loss map on the elbow surface (angle around bend x circumference).
 
-[SOURCE: El-Gammal et al. 2010; Kim et al. 2021 elbow peak location - library]  T1
+[ASSUMED angular profile, see hydrodynamics.elbow_angular_shear_profile]  T3
 """
 from __future__ import annotations
 

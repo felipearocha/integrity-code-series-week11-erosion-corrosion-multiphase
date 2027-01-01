@@ -5,14 +5,14 @@
 [![CI](https://github.com/felipearocha/integrity-code-series-week11-erosion-corrosion-multiphase/actions/workflows/ci.yml/badge.svg)](https://github.com/felipearocha/integrity-code-series-week11-erosion-corrosion-multiphase/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
-[![Tests: 476 passing](https://img.shields.io/badge/tests-476%20passing-brightgreen.svg)](tests)
+[![Tests: 477 passing](https://img.shields.io/badge/tests-477%20passing-brightgreen.svg)](tests)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21114866.svg)](https://doi.org/10.5281/zenodo.21114866)
 
 ---
 
 **Service:** sand-laden CO2 (sweet) multiphase production piping, carbon steel, 90 deg elbows
 **Standards:** NORSOK M-506:2017 (Rev.3), DNV-RP-O501 Rev.4.2, NORSOK P-002, ASTM G119, API 571 Sec.3.27, API 579-1 Part 5, ASME B31.3, API 570
-**Reference data:** Kim et al. (KAERI) Nucl Eng Tech 53 (2021) 3003-3011 (elbow peak locations fitted, experimental FAC rates plotted; not an independent validation); Madani Sani et al. Wear 426-427 (2019) 620-636
+**Reference data:** Kim et al. (KAERI) Nucl Eng Tech 53 (2021) 3003-3011 (single-phase FAC rates plotted for context); El-Gammal et al. Nucl Eng Des 240 (2010) 1589-1598 (wear locations, abstract only). No model output is validated against experiment; Madani Sani et al. Wear 426-427 (2019) 620-636
 
 ## Problem Statement
 
@@ -36,11 +36,17 @@ operating parameters govern it?
 
 ![Heatmap of 3-year wall loss over a 90 deg elbow (bend angle vs circumference) and extrados vs intrados loss profiles](assets/hero_erosion_corrosion_week11.png)
 
-The elbow wall-loss field uses a PRESCRIBED angular shear profile whose peak
-locations are fitted to the pattern reported by El-Gammal et al. 2010 / Kim et
-al. 2021 (an extrados feature ~37 deg plus a stronger intrados inlet peak, which
-carries the global maximum) - this is an input shape fitted to the experiment,
-not a resolved CFD field. Metal loss is clamped to the pipe wall (10.97 mm, NPS 6 Sch 80) and
+The elbow wall-loss field uses a PRESCRIBED angular shear profile (an extrados
+feature ~37 deg plus a stronger intrados inlet peak, which carries the global
+maximum). It is an assumed shape, not a resolved CFD field and **not validated**.
+It borrows two wear features from El-Gammal et al. 2010 (abstract; plaster
+elbows, single-phase water, Re 40,000): high wear at the intrados inlet, and on
+the extrados from 37 deg to the exit. It does not reproduce them in detail: the
+extrados curve peaks near 38 deg and falls toward the exit, and the
+intrados/extrados maximum is 1.10 in shear (1.02 in wall loss at the figure's
+operating point) against about 1.37 in measured wear. Kim et al. 2021 reports no
+37 deg location and finds the extrados of its first elbow more susceptible to
+FAC than the intrados, the opposite of this profile's global maximum. Metal loss is clamped to the pipe wall (10.97 mm, NPS 6 Sch 80) and
 the visuals report time-to-perforation.
 
 Under the sampled operating envelope the wall loss is **CO2-corrosion-dominated**:
@@ -179,7 +185,7 @@ python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\act
 pip install -r requirements.txt
 python run_all.py                 # benchmarks + dataset + all visuals
 python validation/benchmarks.py   # QC Gate 1 (14 hand-calcs)
-python -m pytest tests/ -q        # 476 tests
+python -m pytest tests/ -q        # 477 tests
 ```
 
 ## Repository Structure
@@ -200,7 +206,7 @@ src/
   cybersecurity.py      audit chain + sensor validation + fingerprint
 validation/benchmarks.py   QC Gate 1 analytical hand-calcs
 viz/                    plot_hero.py, plot_secondary.py, plot_gif.py
-tests/                  476 tests across 12 modules
+tests/                  477 tests across 12 modules
 assets/                 hero, 6 secondary PNGs, GIF, dataset, surrogate metrics
 docs/equations.html     rendered (MathJax) governing-equations reference
 ```
@@ -243,7 +249,7 @@ The tiers are applied honestly. Where a coupling term is a modelling assumption
 rather than a standard value it is tagged **T3** and called out in the
 "Model-fidelity notes" section above - specifically the ASTM G119 synergy split
 coefficients, the bare-steel-corrosion proxy, and the prescribed elbow shear
-profile (whose peak locations are fitted to El-Gammal/Kim, not resolved by CFD).
+profile (assumed, not resolved by CFD and not validated).
 The NORSOK Kt table and the DNV `F(alpha)` polynomial are exercised by QC Gate
 hand-calcs. The Beggs-Brill holdup coefficients have unit-test bounds only (no
 hand-calc in the gate).

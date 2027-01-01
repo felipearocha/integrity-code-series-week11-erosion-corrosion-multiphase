@@ -193,8 +193,8 @@ $$
 
 <h3>2.3 Elbow angular shear profile — prescribed shape [T3]</h3>
 <div class="eq-card">
-The angular distribution of wall shear around the 90° elbow is a <strong>prescribed analytical shape</strong> (two hand-fitted Gaussian bumps) whose peak <em>locations</em> are set to match the pattern reported by El-Gammal (2010) / Kim (2021) — an extrados feature near 37° and a stronger intrados inlet peak. It is an input shape fitted to the experiment, <strong>not</strong> a resolved CFD field.
-<p class="src">SOURCE: peak locations — El-Gammal et al. (2010) <em>Nucl. Eng. Des.</em> 240:1589; Kim et al. (2021) <em>Nucl. Eng. Tech.</em> 53:3003. Profile shape = tuned fit [T3].</p>
+The angular distribution of wall shear around the 90° elbow is a <strong>prescribed analytical shape</strong> (two hand-fitted Gaussian bumps) with an extrados feature near 37° and a stronger intrados inlet peak. It is an assumed shape, <strong>not</strong> a resolved CFD field and not validated. El-Gammal (2010, abstract) reports extrados wear elevated from 37° to the exit, not a peak at 37°.
+<p class="src">ASSUMED [T3], loosely after El-Gammal et al. (2010) <em>Nucl. Eng. Des.</em> 240:1589.</p>
 <p>Code: <span class="code-ref">src/hydrodynamics.py → elbow_angular_shear_profile</span>.</p>
 </div>
 
@@ -322,7 +322,7 @@ A longer flaw (larger $M_t$) gives a lower RSF at the same depth.
 </div>
 
 <footer>
-  Integrity Code Series — Week 11 · Felipe Rocha · 476 / 476 tests passing · 14 QC-gate hand-calc benchmarks<br>
+  Integrity Code Series — Week 11 · Felipe Rocha · 477 / 477 tests passing · 14 QC-gate hand-calc benchmarks<br>
   Browse the rendered panels in <code>assets/</code> for visual results.
 </footer>
 

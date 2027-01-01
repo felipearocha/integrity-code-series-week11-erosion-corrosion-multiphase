@@ -12,7 +12,7 @@ EXPECTED_PNGS = [
     "shear_vs_corrosion.png",
     "sensitivity_tornado.png",
     "mc_distribution.png",
-    "kaeri_validation.png",
+    "kaeri_fac_rates.png",
 ]
 
 

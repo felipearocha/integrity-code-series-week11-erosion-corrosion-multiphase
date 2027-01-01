@@ -22,8 +22,8 @@ abstract: >
   factor. A 12,000-run Monte Carlo trains a gradient-boosted surrogate and ranks
   the dominant drivers, with a SHA-256 hash-chained audit log. Under the sampled
   envelope the wall loss is CO2-corrosion-dominated; the elbow angular shear
-  profile is a prescribed shape fitted to El-Gammal (2010) / Kim (2021) peak
-  locations rather than a resolved CFD field.
+  profile is an assumed shape (loosely after El-Gammal 2010 wear locations),
+  not a resolved CFD field and not validated against experiment.
 keywords:
   - erosion-corrosion
   - multiphase flow

@@ -58,7 +58,7 @@ def test_geometry_enhancement(comp, exp):
 
 
 def test_enhancement_ordering():
-    # severity ordering per Kim 2021
+    # assumed factors; ordering of the last three follows Kim 2021 Summary 3
     assert (C.ENH_STRAIGHT < C.ENH_AFTER_ELBOW < C.ENH_ELBOW
             < C.ENH_ELBOW_AFTER_ORIFICE)
 
