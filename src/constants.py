@@ -169,12 +169,17 @@ B31_3_Y = 0.4
 # ----------------------------------------------------------------------------
 RHO_WATER = 1024.0
 RHO_OIL = 850.0
-MU_WATER = 0.0005
 MU_OIL = 0.0011
 MU_GAS = 3.0e-5
-D_AB_FE = 7.0e-10
 PIPE_ROUGHNESS = 50e-6
 # [SOURCE: NORSOK M-506:2017 Table 5 default values]  T1
+# Water viscosity is calculated from temperature (Clause 8.4, Eqs.25-26).
+NORSOK_INVERSION_WATERCUT = 0.5
+NORSOK_MU_REL_MAX = 7.06
+# [SOURCE: NORSOK M-506:2017 Table 5 default values]  T1
+
+D_AB_FE = 7.0e-10      # Fe2+ diffusivity in water [m^2/s], assumed
+# [SOURCE: assumed order-of-magnitude value; not part of NORSOK M-506]  T3
 
 PALETTE = {
     "navy": "#1b3a5c",

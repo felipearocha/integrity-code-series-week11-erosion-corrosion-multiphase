@@ -56,7 +56,7 @@ def flow_regime_map():
     D = 0.1524; area = math.pi * D**2 / 4; u_m = 8.0
     op = ecm.Operating(q_l_m3s=0.25*u_m*area, q_g_m3s=0.75*u_m*area, diameter_m=D,
                        temp_c=60, p_total_bar=60, p_co2_bar=1.0, ph=5.5)
-    fs = mpf.resolve_flow(op.q_l_m3s, op.q_g_m3s, D, watercut=0.6)
+    fs = mpf.resolve_flow(op.q_l_m3s, op.q_g_m3s, D, watercut=0.6, temp_c=op.temp_c)
     ax.plot(fs.lambda_l, fs.froude, "o", color=P["dark_red"], ms=13, mec="white",
             mew=1.5, zorder=5, label=f"operating point (u_m={u_m:.0f} m/s, {fs.regime})")
     ax.set_xlabel("No-slip liquid holdup C_L [-]", fontsize=10)

@@ -63,7 +63,8 @@ def evaluate(op: Operating) -> ECResult:
     applicable, note = cor.is_applicable(op.p_co2_bar, op.p_h2s_bar)
 
     fs = mpf.resolve_flow(op.q_l_m3s, op.q_g_m3s, op.diameter_m,
-                          watercut=op.watercut, rho_g=op.rho_g)
+                          watercut=op.watercut, rho_g=op.rho_g,
+                          temp_c=op.temp_c)
 
     shear = hyd.norsok_wall_shear(fs.rho_m, fs.u_m, op.diameter_m, fs.mu_m)
     sc = hyd.schmidt_number(fs.mu_m, fs.rho_m)

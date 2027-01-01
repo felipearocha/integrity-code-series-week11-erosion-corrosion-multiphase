@@ -43,6 +43,31 @@ def mixture_density(rho_l: float, rho_g: float, lambda_l: float) -> float:
     return rho_l * lambda_l + rho_g * (1.0 - lambda_l)
 
 
+def water_viscosity(temp_c: float) -> float:
+    """Water viscosity [Pa.s], Eq.25 up to 20 C and Eq.26 above.
+    [SOURCE: NORSOK M-506:2017 Clause 8.4, Eqs.25-26]  T1"""
+    dt = temp_c - 20.0
+    if temp_c <= 20.0:
+        exp = 1301.0 / (998.333 + 8.1855 * dt + 0.00585 * dt ** 2) - 1.30233
+        return 10.0 ** exp * 1e-3
+    exp = (-1.3272 * dt - 0.001053 * dt ** 2) / (temp_c + 105.0)
+    return 1.002 * 10.0 ** exp * 1e-3
+
+
+def oil_water_viscosity(mu_o: float, mu_w: float, watercut: float) -> float:
+    """Viscosity of a stable oil/water dispersion [Pa.s]: Eq.23 (oil continuous,
+    watercut up to the inversion point) and Eq.24 (water continuous), with the
+    default inversion watercut and maximum relative viscosity; R = mu_w/mu_o.
+    [SOURCE: NORSOK M-506:2017 Clause 3.2 (R), Clause 8.4 Eqs.23-24]  T1"""
+    phi_c, mu_rel = C.NORSOK_INVERSION_WATERCUT, C.NORSOK_MU_REL_MAX
+    if watercut <= phi_c:
+        base, x, xc, r = mu_o, watercut, phi_c, 1.0
+    else:
+        base, x, xc, r = mu_w, 1.0 - watercut, 1.0 - phi_c, mu_w / mu_o
+    b = xc / (1.187 * (1.0 - (r / mu_rel) ** 0.4))
+    return base * (1.0 + (x / b) / (1.187 - x / b)) ** 2.5
+
+
 def mixture_viscosity(mu_l: float, mu_g: float, lambda_l: float) -> float:
     """No-slip mixture viscosity. [SOURCE: NORSOK M-506:2017 Clause 8.4]  T1"""
     return mu_l * lambda_l + mu_g * (1.0 - lambda_l)
@@ -121,8 +146,8 @@ def resolve_flow(q_l_m3s: float, q_g_m3s: float, diameter_m: float,
                  watercut: float = 0.5,
                  rho_w: float = C.RHO_WATER, rho_o: float = C.RHO_OIL,
                  rho_g: float = 50.0,
-                 mu_w: float = C.MU_WATER, mu_o: float = C.MU_OIL,
-                 mu_g: float = C.MU_GAS) -> FlowState:
+                 mu_w: float | None = None, mu_o: float = C.MU_OIL,
+                 mu_g: float = C.MU_GAS, temp_c: float = 60.0) -> FlowState:
     """Resolve a full multiphase flow state from volumetric flows + geometry."""
     u_sl = superficial_velocity(q_l_m3s, diameter_m)
     u_sg = superficial_velocity(q_g_m3s, diameter_m)
@@ -132,7 +157,9 @@ def resolve_flow(q_l_m3s: float, q_g_m3s: float, diameter_m: float,
     lambda_l = q_l_m3s / (q_l_m3s + q_g_m3s)
 
     rho_l = liquid_density(rho_w, rho_o, watercut)
-    mu_l = mu_w * watercut + mu_o * (1.0 - watercut)
+    if mu_w is None:
+        mu_w = water_viscosity(temp_c)
+    mu_l = oil_water_viscosity(mu_o, mu_w, watercut)
     rho_m = mixture_density(rho_l, rho_g, lambda_l)
     mu_m = mixture_viscosity(mu_l, mu_g, lambda_l)
 
