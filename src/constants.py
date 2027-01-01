@@ -153,7 +153,7 @@ ENH_ELBOW_AFTER_ORIFICE = 3.0
 # Magnitudes are ASSUMED. Only the ordering follows Kim et al. 2021 Summary 3
 # (FAC, 95th percentile): straight pipe after orifice < straight pipe after
 # elbow < elbow < elbow after orifice. The paper gives no factor relative to an
-# undisturbed straight pipe. Used for the MTC diagnostic only.  T3
+# undisturbed straight pipe. Used for the MTC diagnostic only.  [SOURCE: assumed]  T3
 
 # Kim et al. (2021) Nucl. Eng. Technol. 53:3003-3011, Table 2 (p. 3005):
 # flow rate [m/s] -> average FAC rate [mm/yr], SA106 Gr B, deaerated water at

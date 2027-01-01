@@ -5,7 +5,7 @@ elbow/bend enhancement.
 [SOURCE: NORSOK M-506:2017 Clause 8.4, Eqs.21-22 wall shear]  T1
 [SOURCE: Berger & Hau (1977) Sh = 0.0165 Re^0.86 Sc^0.33]  T1
 [SOURCE: Blasius (1913) Fanning f = 0.0791 Re^-0.25]  T1
-[ASSUMED elbow shear profile, loosely after El-Gammal et al. 2010 wear]  T3
+[SOURCE: assumed elbow shear profile, loosely after El-Gammal et al. 2010 wear]  T3
 """
 from __future__ import annotations
 
@@ -60,7 +60,7 @@ def geometry_enhancement(component: str) -> float:
         straight < after-elbow < single elbow < elbow-after-orifice
     Factors are assumed. Kim et al. 2021 (FAC) gives this ordering for the last
     three; its lowest case is a straight pipe after an orifice, not a plain one.
-    [ASSUMED magnitudes]  T3
+    [SOURCE: assumed magnitudes]  T3
     """
     table = {
         "straight": C.ENH_STRAIGHT,
@@ -82,7 +82,7 @@ def elbow_angular_shear_profile(s_mean: float, n_points: int = 73):
     inlet, and on the extrados from 37 deg to the exit. It does not reproduce the
     latter: the extrados curve peaks near 38 deg and falls toward the exit.
     Returns (angles_deg, shear_extrados, shear_intrados).
-    [ASSUMED profile shape]  T3
+    [SOURCE: assumed profile shape]  T3
     """
     angles = [90.0 * i / (n_points - 1) for i in range(n_points)]
     extrados = []

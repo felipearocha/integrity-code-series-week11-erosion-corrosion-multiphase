@@ -5,7 +5,7 @@ Combines the DNV erosion bend rate, the NORSOK corrosion rate (shear-dependent),
 the G119 synergy, and an assumed angular shear distribution to
 produce a 2D wall-loss map on the elbow surface (angle around bend x circumference).
 
-[ASSUMED angular profile, see hydrodynamics.elbow_angular_shear_profile]  T3
+[SOURCE: assumed angular profile, see hydrodynamics.elbow_angular_shear_profile]  T3
 """
 from __future__ import annotations
 

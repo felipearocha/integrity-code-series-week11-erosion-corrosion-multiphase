@@ -6,7 +6,7 @@
   renamed to kaeri_fac_rates.png and labelled as context, not a benchmark.
 - FIX (claims): the elbow shear profile is now stated as assumed and not
   validated; Kim 2021 is no longer cited for its peak locations, and the 37 deg
-  figure is described as El-Gammal 2010 reports it (onset of extrados wear, not a
+  figure is described as the El-Gammal 2010 abstract reports it (onset of extrados wear, not a
   peak). Component MTC factors tagged assumed (T3). No model results change.
   477 tests.
 - FIX (figure): the wall-loss GIF ends just after the sand-laden case reaches the
